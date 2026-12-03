@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de" data-stil="feminin" data-komfort="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Entwürfe für Ihre neue Salon-Homepage — Rena Rados Friseure</title>
+<meta name="description" content="Vier Gestaltungsrichtungen zur Auswahl. Unverbindliche Entwürfe. Die laufende Website bleibt unberührt.">
+<link rel="stylesheet" href="./assets/basis.css">
+<style>
+body{ background:var(--bg) }
+.raum{ width:min(1180px,92vw); margin-inline:auto; padding:40px 0 70px }
+
+.kopf{ text-align:center; margin-bottom:clamp(38px,5vw,62px) }
+.kopf .zeile{ display:inline-flex; align-items:center; gap:11px; font-size:11px; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--tx3); font-weight:700; margin-bottom:22px }
+.kopf .zeile b{ color:var(--ak); letter-spacing:.26em }
+.kopf h1{ font-size:clamp(33px,5.6vw,60px); letter-spacing:-.025em; margin:0 auto 18px; max-width:19ch }
+.kopf h1 em{ font-style:italic; color:var(--ak) }
+.kopf p{ color:var(--tx2); max-width:58ch; margin:0 auto; font-size:17px }
+
+.hinweis{ display:flex; gap:13px; align-items:flex-start; max-width:720px; margin:26px auto 0;
+  border:1px solid var(--linie); border-radius:var(--r); padding:15px 19px; background:var(--bg2);
+  font-size:14.5px; color:var(--tx2); text-align:left }
+.hinweis b{ color:var(--tx) }
+
+.gitter{ display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)) }
+.e{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--r-gross);
+  overflow:hidden; display:flex; flex-direction:column; transition:transform var(--tempo), box-shadow var(--tempo), border-color var(--tempo) }
+.e:hover{ transform:translateY(-4px); border-color:var(--ak); box-shadow:var(--schatten) }
+.e--tipp{ border-color:var(--ak); border-width:2px }
+
+.schau{ position:relative; aspect-ratio:1200/840; overflow:hidden; background:var(--bg2);
+  border-bottom:1px solid var(--linie); --mass:.35 }
+.schau iframe{ position:absolute; top:0; left:0; width:1200px; height:840px;
+  transform:scale(var(--mass)); transform-origin:0 0; border:0; pointer-events:none; background:var(--bg) }
+.schau::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.05), inset 0 -40px 60px -40px rgba(0,0,0,.08) }
+.schau a{ position:absolute; inset:0; z-index:2 }
+.schau .marke{ position:absolute; top:13px; left:14px; z-index:3; background:rgba(14,12,9,.82); color:#f0e6cd;
+  font-size:10.5px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; padding:6px 11px; border-radius:999px }
+.e--tipp .schau .marke{ background:var(--ak); color:#17130a }
+
+.e__txt{ padding:24px 26px 26px; display:flex; flex-direction:column; flex:1 }
+.e__txt h2{ font-size:26px; margin:0 0 5px }
+.e__txt .fuer{ color:var(--ak); font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:700; font-family:var(--sans); margin:0 0 13px }
+.e__txt p{ color:var(--tx2); font-size:15px; margin:0 0 16px }
+.merk{ list-style:none; padding:0; margin:0 0 20px; font-size:14px; color:var(--tx2) }
+.merk li{ padding:6px 0 6px 22px; position:relative }
+.merk li::before{ content:"—"; position:absolute; left:0; color:var(--ak) }
+.e__tat{ margin-top:auto; display:flex; gap:9px; flex-wrap:wrap }
+
+.erklaer{ margin-top:clamp(44px,6vw,72px); border-top:1px solid var(--linie); padding-top:clamp(38px,5vw,56px) }
+.erklaer h2{ font-size:clamp(25px,3.4vw,34px); text-align:center; margin:0 auto 12px; max-width:20ch }
+.erklaer > p{ text-align:center; color:var(--tx2); max-width:60ch; margin:0 auto 34px }
+.drei{ display:grid; gap:1px; background:var(--linie); border:1px solid var(--linie);
+  border-radius:var(--r-gross); overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)) }
+.drei > div{ background:var(--bg); padding:26px 26px 28px }
+.drei .nr{ font-family:var(--serif); font-size:40px; color:var(--ak); line-height:1; margin-bottom:12px }
+.drei b{ display:block; font-family:var(--serif); font-size:21px; margin-bottom:9px }
+.drei p{ margin:0; font-size:14.5px; color:var(--tx2) }
+.drei ul{ margin:12px 0 0; padding-left:18px; font-size:14px; color:var(--tx3) }
+.drei li{ margin-bottom:5px }
+
+.fussnote{ margin-top:44px; text-align:center; font-size:13px; color:var(--tx3) }
+.fussnote a{ color:var(--tx3) }
+</style>
+</head>
+<body>
+<div class="raum">
+
+  <header class="kopf">
+    <span class="zeile">Entwürfe · Stand 03.12.2026 · <b>2035</b></span>
+    <h1>Vier Wege zu Ihrer neuen <em>Salon-Homepage.</em></h1>
+    <p>Dreimal neu gedacht, einmal der heutige Stand zum Vergleich. Alle vier sind echt bedienbar — tippen Sie sich ruhig durch. Oben in jedem Entwurf können Sie zwischen der femininen und der maskulinen Ansicht umschalten, die Schrift vergrößern und sehen, wie die Seite mit und ohne Zusatzfunktionen aussieht.</p>
+    <div class="hinweis">
+      <span style="font-size:19px; line-height:1">&#9888;</span>
+      <span><b>Ihre laufende Website bleibt unberührt.</b> Diese Entwürfe liegen auf einer eigenen Testadresse und sind für Suchmaschinen gesperrt. Die gezeigten Fotos sind Platzhalter — vor dem Livegang kommen Ihre eigenen Bilder hinein.</span>
+    </div>
+  </header>
+
+  <main class="gitter">
+
+    <article class="e">
+      <div class="schau">
+        <span class="marke">Entwurf A</span>
+        <iframe src="./a-atelier/index.html" title="Vorschau Entwurf A" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
+        <a href="./a-atelier/index.html" aria-label="Entwurf A öffnen"></a>
+      </div>
+      <div class="e__txt">
+        <p class="fuer">Für die Stammkundin, die Qualität sucht</p>
+        <h2>Atelier 2035</h2>
+        <p>Wie ein gutes Magazin: links steht ruhig Ihr Name mit der Zeitachse von 2001 bis 2035, rechts blättert sich der Inhalt durch. Viel Weißraum, große Schrift, nichts blinkt.</p>
+        <ul class="merk">
+          <li>Wirkt hochpreisig, ohne laut zu sein</li>
+          <li>Preise lesen sich wie eine Speisekarte im guten Restaurant</li>
+          <li>Die Zeitachse erzählt Ihre Geschichte ganz nebenbei</li>
+        </ul>
+        <div class="e__tat"><a class="knopf" href="./a-atelier/index.html">Öffnen</a></div>
+      </div>
+    </article>
+
+    <article class="e e--tipp">
+      <div class="schau">
+        <span class="marke">Entwurf B</span>
+        <iframe src="./b-salon-os/index.html" title="Vorschau Entwurf B" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
+        <a href="./b-salon-os/index.html" aria-label="Entwurf B öffnen"></a>
+      </div>
+      <div class="e__txt">
+        <p class="fuer">Für Handy-Kundschaft, jung wie alt</p>
+        <h2>Salon 2035</h2>
+        <p>Die Startseite ist die Bedienfläche. Oben steht, ob gerade geöffnet ist. Darunter liegen Kacheln: Termin, Preisrechner, Haar-Check, Farbe planen, Team, Anfahrt. Antippen statt scrollen.</p>
+        <ul class="merk">
+          <li>Alles Wichtige ohne Scrollen sichtbar</li>
+          <li>Der Preisrechner beantwortet die häufigste Frage von allein</li>
+          <li>Wirkt hell freundlich und dunkel edel — ein Fingertipp</li>
+        </ul>
+        <div class="e__tat"><a class="knopf" href="./b-salon-os/index.html">Öffnen</a></div>
+      </div>
+    </article>
+
+    <article class="e">
+      <div class="schau">
+        <span class="marke">Entwurf C</span>
+        <iframe src="./c-pur/index.html" title="Vorschau Entwurf C" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
+        <a href="./c-pur/index.html" aria-label="Entwurf C öffnen"></a>
+      </div>
+      <div class="e__txt">
+        <p class="fuer">Für alle, die es einfach mögen</p>
+        <h2>Rena Pur</h2>
+        <p>Eine ruhige Seite, eine Spalte, ein großes Bild. Klassische Preistafel zum Lesen. Unten immer griffbereit: anrufen, schreiben, Route. Kein Schnickschnack, dafür sehr schnell.</p>
+        <ul class="merk">
+          <li>Die größte Schrift von allen dreien</li>
+          <li>Funktioniert tadellos auch für ältere Kundschaft</li>
+          <li>Kann später jederzeit um Funktionen wachsen</li>
+        </ul>
+        <div class="e__tat"><a class="knopf" href="./c-pur/index.html">Öffnen</a></div>
+      </div>
+    </article>
+
+    <article class="e">
+      <div class="schau">
+        <span class="marke">Heutiger Stand</span>
+        <iframe src="./0-bestand/index.html" title="Vorschau heutiger Stand" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
+        <a href="./0-bestand/index.html" aria-label="Heutigen Stand öffnen"></a>
+      </div>
+      <div class="e__txt">
+        <p class="fuer">Zum Vergleich</p>
+        <h2>Der Entwurf von zuletzt</h2>
+        <p>So sah der zuletzt gebaute Entwurf aus. Er steht hier nur zum Vergleich daneben, damit Sie sehen, was sich verändert hat. Ihre öffentlich erreichbare Website ist davon nicht berührt.</p>
+        <ul class="merk">
+          <li>Gleiche Inhalte, älterer Aufbau</li>
+          <li>Passwortsperre und tote Verbindungen entfernt</li>
+          <li>Ehrlicher Maßstab für alles Neue</li>
+        </ul>
+        <div class="e__tat"><a class="knopf knopf--klar" href="./0-bestand/index.html">Öffnen</a></div>
+      </div>
+    </article>
+
+  </main>
+
+  <section class="erklaer">
+    <h2>Drei Ausbaustufen — Sie entscheiden, wie weit</h2>
+    <p>In jedem Entwurf steht oben ein Schalter. Damit sehen Sie sofort, wie dieselbe Seite mit mehr oder weniger Funktionen aussieht. Keine Stufe kostet im Betrieb mehr als die andere: alles rechnet im Gerät Ihrer Kundin, nicht auf einem Server.</p>
+    <div class="drei">
+      <div>
+        <div class="nr">1</div>
+        <b>Visitenkarte</b>
+        <p>Die klassische, schöne Seite. Alles zum Lesen und Anschauen.</p>
+        <ul>
+          <li>Preisliste, Leistungen, Team</li>
+          <li>Bilder, Öffnungszeiten, Anfahrt</li>
+          <li>Anrufen, WhatsApp, Route mit einem Tipp</li>
+          <li>Impressum, Datenschutz, Stornoregel</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nr">2</div>
+        <b>Komfort</b>
+        <p>Alles aus Stufe 1, plus das, was Ihnen Anrufe erspart.</p>
+        <ul>
+          <li>Terminanfrage mit Kalender</li>
+          <li>Preisrechner mit Zusatzleistungen</li>
+          <li>Antworten auf die häufigsten Fragen</li>
+          <li>Galerie mit Filter, Stellen, Gutscheine</li>
+        </ul>
+      </div>
+      <div>
+        <div class="nr">3</div>
+        <b>Vollausbau 2035</b>
+        <p>Die Beratung beginnt, bevor die Kundin im Salon sitzt.</p>
+        <ul>
+          <li>Haar-Check mit Pflegevorschlag</li>
+          <li>Farbweg: wie viele Stufen sind realistisch</li>
+          <li>Wunschlook-Notiz für den Termin</li>
+          <li>Kein Foto verlässt das Handy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="fussnote">
+    Unverbindliche Entwürfe für Rena Rados Friseure, erstellt am 03.12.2026.<br>
+    Die Fotos sind Platzhalter und zeigen nicht den Salon. Alle Preise und Leistungen stammen aus der bestehenden Website und sind vor dem Livegang zu bestätigen.
+  </p>
+
+</div>
+<script src="./assets/salon-data.js"></script>
+<script src="./assets/basis.js"></script>
+<script>
+document.documentElement.setAttribute('data-stil',
+  (JSON.parse(localStorage.getItem('rena_entwurf_2035')||'{}').stil) || 'feminin');
+
+/* Vorschaukacheln massstabsgetreu einpassen */
+(function(){
+  var kacheln = document.querySelectorAll('.schau');
+  function passen(){
+    kacheln.forEach(function(k){ k.style.setProperty('--mass', (k.clientWidth / 1200).toFixed(4)); });
+  }
+  passen();
+  if(window.ResizeObserver){ var ro = new ResizeObserver(passen); kacheln.forEach(function(k){ ro.observe(k); }); }
+  window.addEventListener('resize', passen);
+  window.addEventListener('load', passen);
+})();
+</script>
+</body>
+</html>

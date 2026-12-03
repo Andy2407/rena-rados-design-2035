@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de" data-stil="maskulin" data-komfort="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Intern — Unterlagen zum Rena-Termin</title>
+<link rel="stylesheet" href="../assets/basis.css">
+<style>
+body{ background:var(--bg) }
+.raum{ width:min(900px,92vw); margin-inline:auto; padding:34px 0 80px }
+.warn{ border:2px solid #c0564a; border-radius:var(--r); padding:16px 20px; margin-bottom:28px;
+  background:rgba(192,86,74,.1); font-size:15px }
+.warn b{ color:#e58073 }
+h1{ font-size:clamp(29px,5vw,44px); letter-spacing:-.02em; margin:0 0 12px }
+.unter{ color:var(--tx2); margin-bottom:30px }
+.karten{ display:grid; gap:13px; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); margin-bottom:34px }
+.kk{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--r); padding:22px 24px;
+  text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:border-color var(--tempo), transform var(--tempo) }
+.kk:hover{ border-color:var(--ak); transform:translateY(-3px) }
+.kk--haupt{ border-color:var(--ak); border-width:2px; grid-column:1/-1 }
+.kk .nr{ font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ak); font-weight:800; margin-bottom:9px }
+.kk b{ font-family:var(--serif); font-size:21px; margin-bottom:7px }
+.kk p{ margin:0; font-size:14.5px; color:var(--tx2) }
+.zahlen{ display:grid; gap:1px; background:var(--linie); border:1px solid var(--linie); border-radius:var(--r);
+  overflow:hidden; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); margin-bottom:30px }
+.zahlen > div{ background:var(--bg2); padding:17px 19px }
+.zahlen span{ display:block; font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--tx3); font-weight:700; margin-bottom:6px }
+.zahlen b{ font-family:var(--serif); font-size:25px; color:var(--ak) }
+.zahlen small{ display:block; font-size:12.5px; color:var(--tx3); margin-top:3px }
+h2{ font-size:23px; margin:34px 0 14px }
+.liste{ list-style:none; padding:0; margin:0 }
+.liste li{ padding:11px 0; border-bottom:1px solid var(--linie); font-size:15px; display:flex; gap:12px }
+.liste li::before{ content:"→"; color:var(--ak); flex:none }
+</style>
+</head>
+<body>
+<div class="raum">
+
+  <div class="warn"><b>Nicht für Rena.</b> Diese Seite enthält Preisstrategie, Einwandbehandlung und interne Notizen. Die Seite, die Rena bekommt, ist <a href="../index.html" style="color:var(--ak)">die Entwurfs-Übersicht</a> — von dort gibt es keinen Weg hierher.</div>
+
+  <h1>Unterlagen zum Termin</h1>
+  <p class="unter">Rena Rados Friseure · Freitag, 04.12.2026 · alles, was gebraucht wird, in der Reihenfolge der Benutzung.</p>
+
+  <div class="karten">
+    <a class="kk kk--haupt" href="./termin.html">
+      <span class="nr">Während des Termins</span>
+      <b>Terminmappe zum Antippen</b>
+      <p>Gesprächsablauf mit Zeitangaben, wörtliche Sätze für die heiklen Stellen, Preiskarten zum Zeigen, Einwandbehandlung und der komplette Fragenkatalog. Antworten werden gespeichert und lassen sich am Ende als Nachricht ausgeben.</p>
+    </a>
+
+    <a class="kk" href="./doc-02.html">
+      <span class="nr">Vorher lesen</span>
+      <b>Preis- und Supportmodell</b>
+      <p>Die Preisleiter, drei Supportmodelle zur Wahl, der bezifferte Freundschaftsanteil und vier Antworten auf „zu teuer“ in der richtigen Reihenfolge.</p>
+    </a>
+
+    <a class="kk" href="./doc-01.html">
+      <span class="nr">Vorher lesen</span>
+      <b>Funktions-Baukasten</b>
+      <p>Welche Funktion was kostet — und warum fast alles ohne Server läuft. Nur echte Online-Buchung und echte KI-Bilder kosten monatlich.</p>
+    </a>
+
+    <a class="kk" href="./doc-03.html">
+      <span class="nr">Zum Nachlesen</span>
+      <b>Fragenkatalog</b>
+      <p>53 Fragen in neun Blöcken, davon fünf, ohne die nichts weitergeht. Die antippbare Fassung steckt in der Terminmappe.</p>
+    </a>
+
+    <a class="kk" href="./doc-04.html">
+      <span class="nr">Zum Nachlesen</span>
+      <b>Terminmappe als Text</b>
+      <p>Dieselbe Choreografie zum Ausdrucken oder Durchlesen am Abend vorher.</p>
+    </a>
+
+    <a class="kk" href="./doc-00.html">
+      <span class="nr">Hintergrund</span>
+      <b>Auftragsprompt und Rollen</b>
+      <p>Das vollständige Briefing mit Zielkriterien, acht Fachrollen, den abgewogenen Alternativen und allen offengelegten Annahmen.</p>
+    </a>
+  </div>
+
+  <h2>Die Zahlen, die sitzen müssen</h2>
+  <div class="zahlen">
+    <div><span>Stufe 1</span><b>890 €</b><small>Visitenkarte</small></div>
+    <div><span>Stufe 2 · Empfehlung</span><b>1.290 €</b><small>Komfort</small></div>
+    <div><span>Stufe 3</span><b>1.890 €</b><small>Vollausbau 2035</small></div>
+    <div><span>Betrieb</span><b>19 €</b><small>im Monat, erstes Jahr geschenkt</small></div>
+    <div><span>Auf Zuruf</span><b>20 €</b><small>je angefangene 15 Minuten</small></div>
+    <div><span>Pauschale</span><b>39 €</b><small>im Monat, 30 Minuten inklusive</small></div>
+    <div><span>Untergrenze</span><b>890 €</b><small>darunter wird nicht verkauft</small></div>
+    <div><span>Geschenkt bei Stufe 2</span><b>1.438 €</b><small>gegenüber Marktpreis</small></div>
+  </div>
+
+  <h2>Vorher erledigen</h2>
+  <ul class="liste">
+    <li>Alle vier Ansichten einmal auf dem iPad durchklicken</li>
+    <li>iPad geladen, Helligkeit hoch, Hochformat</li>
+    <li>Terminmappe einmal öffnen, damit sie im Gerät liegt</li>
+    <li>Eigenes Supportmodell festlegen, damit es empfohlen und nicht zur Auswahl gestellt wird</li>
+  </ul>
+
+  <h2>Der eine Moment, auf den es ankommt</h2>
+  <ul class="liste">
+    <li>Stufe 3 vorführen, Haar-Check und Farbweg einmal zeigen</li>
+    <li>Dann live auf <b>Stufe 1</b> schalten und sagen: „Das hier kostet 890 statt 1.890.“</li>
+    <li>Der Preis wird verstanden, weil der Unterschied sichtbar ist — nicht weil er erklärt wurde</li>
+  </ul>
+
+  <p style="margin-top:36px"><a class="knopf knopf--klar" href="../index.html">Zur Entwurfs-Übersicht (die Rena sieht)</a></p>
+</div>
+<script src="../assets/salon-data.js"></script>
+<script src="../assets/basis.js"></script>
+<div id="sichtschutz" style="position:fixed;inset:0;z-index:9999;background:#0f0f0f;color:#f4f1ea;display:flex;align-items:center;justify-content:center;padding:24px">
+  <form id="sichtform" style="max-width:420px;width:100%;text-align:center">
+    <p style="font-family:'Playfair Display',Georgia,serif;font-size:27px;margin:0 0 10px">Interne Unterlagen</p>
+    <p style="color:#9d968a;font-size:15px;margin:0 0 22px;line-height:1.6">Diese Seite enth&auml;lt Preisstrategie und Gespr&auml;chsnotizen. Sie ist nicht f&uuml;r Rena gedacht.</p>
+    <input id="sichtwort" type="password" autocomplete="off" placeholder="Kennwort"
+      style="width:100%;padding:15px 16px;border-radius:11px;border:1px solid #333;background:#1a1a1a;color:#f4f1ea;font-size:16px;margin-bottom:12px">
+    <button type="submit" style="width:100%;padding:15px;border-radius:999px;border:0;background:#d9bb63;color:#121212;font-weight:700;font-size:15px;cursor:pointer">&Ouml;ffnen</button>
+    <p id="sichtfehler" style="color:#e58073;font-size:14px;margin:12px 0 0;min-height:20px"></p>
+    <p style="color:#6d675c;font-size:12px;margin:22px 0 0;line-height:1.6">Dies ist ein Sichtschutz, kein Sicherheitsschloss. Wer die genaue Adresse kennt, kann die Dateien auch direkt abrufen.</p>
+  </form>
+</div>
+<script>
+(function(){
+  var SCHL = "rena-intern-ok";
+  function frei(){ var e=document.getElementById("sichtschutz"); if(e) e.remove(); }
+  if(sessionStorage.getItem(SCHL)==="1"){ frei(); return; }
+  document.getElementById("sichtform").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var w = document.getElementById("sichtwort").value.trim().toLowerCase();
+    if(w === "rena2035"){ sessionStorage.setItem(SCHL,"1"); frei(); }
+    else { document.getElementById("sichtfehler").textContent = "Stimmt nicht."; }
+  });
+})();
+</script>
+</body>
+</html>

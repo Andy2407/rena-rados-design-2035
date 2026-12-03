@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="de" data-stil="feminin" data-komfort="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Terminmappe — Rena, 04.12.2026</title>
+<link rel="stylesheet" href="../assets/basis.css">
+<style>
+body{ background:var(--bg2) }
+.blatt-seite{ width:min(880px,94vw); margin-inline:auto; padding:26px 0 90px }
+.titel{ margin-bottom:26px }
+.titel h1{ font-size:clamp(29px,5vw,46px); letter-spacing:-.02em; margin:0 0 10px }
+.titel p{ color:var(--tx2); margin:0 }
+.box{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--r-gross);
+  padding:24px 26px; margin-bottom:16px }
+.box > h2{ font-size:22px; margin:0 0 4px; display:flex; align-items:center; gap:11px }
+.box > h2 .takt{ font-size:11.5px; font-weight:700; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--ak); background:rgba(184,150,46,.14); border-radius:999px; padding:5px 11px; font-family:var(--sans) }
+.box > p.lead{ color:var(--tx2); font-size:15px; margin:8px 0 16px }
+.zitat{ border-left:3px solid var(--ak); background:var(--bg2); padding:15px 18px; margin:14px 0;
+  font-family:var(--serif); font-size:17.5px; line-height:1.55; border-radius:0 11px 11px 0 }
+.hak{ display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--linie); cursor:pointer }
+.hak:last-child{ border-bottom:0 }
+.hak input{ width:23px; height:23px; margin-top:2px; accent-color:var(--ak); flex:none }
+.hak span{ font-size:15.5px }
+.hak input:checked + span{ color:var(--tx3); text-decoration:line-through }
+details{ border:1px solid var(--linie); border-radius:var(--r); margin-bottom:9px; background:var(--bg3) }
+details[open]{ border-color:var(--ak) }
+summary{ padding:15px 18px; cursor:pointer; font-weight:600; font-size:15.5px; list-style:none; display:flex; justify-content:space-between; gap:12px; min-height:50px; align-items:center }
+summary::-webkit-details-marker{ display:none }
+summary::after{ content:"+"; color:var(--ak); font-size:21px; font-weight:400; flex:none }
+details[open] summary::after{ content:"–" }
+details .inhalt{ padding:0 18px 18px; font-size:15px; color:var(--tx2) }
+.frage{ padding:16px 0; border-bottom:1px solid var(--linie) }
+.frage:last-child{ border-bottom:0 }
+.frage__t{ font-weight:600; font-size:15.5px; margin:0 0 10px; display:flex; gap:10px }
+.frage__t i{ font-style:normal; color:var(--ak); font-weight:700; flex:none; min-width:26px }
+.opt{ display:flex; flex-wrap:wrap; gap:7px }
+.opt button{ border:1px solid var(--linie); background:var(--bg); border-radius:999px; padding:9px 15px;
+  font-size:14px; cursor:pointer; color:var(--tx2); min-height:42px }
+.opt button[aria-pressed="true"]{ background:var(--ak); color:var(--ak-tx); border-color:var(--ak); font-weight:600 }
+.notiz{ width:100%; margin-top:9px; padding:12px 14px; border:1px solid var(--linie); border-radius:11px;
+  background:var(--bg); color:var(--tx); font:inherit; font-size:15px; min-height:46px }
+.kern{ background:linear-gradient(135deg, rgba(184,150,46,.16), rgba(184,150,46,.05)); border-color:var(--ak) }
+.preiskarten{ display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin:16px 0 }
+.pk{ border:1px solid var(--linie); border-radius:var(--r); padding:19px 20px; background:var(--bg) }
+.pk--tipp{ border-color:var(--ak); border-width:2px; position:relative }
+.pk--tipp::after{ content:"Empfehlung"; position:absolute; top:-10px; left:18px; background:var(--ak); color:var(--ak-tx);
+  font-size:10.5px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; padding:3px 9px; border-radius:999px }
+.pk b{ display:block; font-family:var(--serif); font-size:19px; margin-bottom:5px }
+.pk .zahl{ font-family:var(--serif); font-size:31px; color:var(--ak); line-height:1.1 }
+.pk small{ display:block; color:var(--tx3); font-size:13px; margin-top:5px }
+.einwand{ display:grid; grid-template-columns:minmax(150px,1fr) 2fr; gap:10px 20px; font-size:15px }
+.einwand > div{ padding:11px 0; border-bottom:1px solid var(--linie) }
+.einwand .sie{ font-family:var(--serif); font-size:16.5px; color:var(--tx) }
+@media(max-width:640px){ .einwand{ grid-template-columns:1fr; gap:0 } .einwand .sie{ padding-bottom:3px; border-bottom:0 } }
+.aktionsleiste{ position:sticky; bottom:0; background:var(--karte); border-top:2px solid var(--ak);
+  padding:13px 0 calc(13px + env(safe-area-inset-bottom)); margin-top:20px; z-index:40 }
+.aktionsleiste .innen{ width:min(880px,94vw); margin-inline:auto; display:flex; gap:10px; flex-wrap:wrap; align-items:center }
+.zaehler{ margin-right:auto; font-size:14px; color:var(--tx2) }
+.zaehler b{ color:var(--ak) }
+</style>
+</head>
+<body>
+<div class="blatt-seite">
+
+  <div class="titel">
+    <span class="schild">Nur für Andy &middot; nicht für Rena</span>
+    <h1>Terminmappe<br>Rena, 04.12.2026</h1>
+    <p>Antworten antippen — sie bleiben gespeichert. Unten gibt es alles als Nachricht zum Weiterschicken.</p>
+    <p style="margin-top:14px"><a class="knopf knopf--klar" href="./index.html">&lsaquo; Interne Unterlagen</a></p>
+  </div>
+
+  <section class="box kern">
+    <h2>Die fünf Antworten, ohne die nichts weitergeht</h2>
+    <p class="lead">Alles andere kann nachgereicht werden. Diese fünf nicht.</p>
+    <label class="hak"><input type="checkbox" data-hak="k1"><span><b>1.</b> Welcher Entwurf</span></label>
+    <label class="hak"><input type="checkbox" data-hak="k2"><span><b>2.</b> Welche Ausbaustufe</span></label>
+    <label class="hak"><input type="checkbox" data-hak="k3"><span><b>3.</b> Welches Supportmodell</span></label>
+    <label class="hak"><input type="checkbox" data-hak="k4"><span><b>4.</b> Die echten Öffnungszeiten</span></label>
+    <label class="hak"><input type="checkbox" data-hak="k5"><span><b>5.</b> Fotos: eigene oder Shooting</span></label>
+  </section>
+
+  <section class="box">
+    <h2><span class="takt">2 Min</span> 1 · Einstieg ohne Preis</h2>
+    <div class="zitat">„Ich hab dir was gebaut. Drei komplett verschiedene Entwürfe für deine Seite, plus deine alte zum Vergleich. Deine jetzige Seite habe ich nicht angefasst, die läuft weiter wie immer. Schau mal kurz drüber, die Bilder sind noch Platzhalter.“</div>
+    <p class="lead" style="margin-bottom:0"><b>iPad hinlegen und nichts erklären.</b> Wer sofort erklärt, bekommt Höflichkeit statt Meinung.</p>
+  </section>
+
+  <section class="box">
+    <h2><span class="takt">2 Min</span> 2 · Alt und neu nebeneinander</h2>
+    <p class="lead">Variante 0 öffnen, dann Variante C. Nicht schlechtreden, nur zeigen. Falls sie selbst anfängt, die belegbaren Punkte:</p>
+    <label class="hak"><input type="checkbox" data-hak="a1"><span>Rechtschreibfehler auf der laufenden Seite: <i>Instaagram</i>, <i>absoulte</i>, <i>Gesprür</i>, <i>ertsklassig</i></span></label>
+    <label class="hak"><input type="checkbox" data-hak="a2"><span>Reste zu Hygiene in Corona-Zeiten stehen noch im Quelltext</span></label>
+    <label class="hak"><input type="checkbox" data-hak="a3"><span>Impressum verweist auf § 5 TMG — die Vorschrift heißt seit Mai 2024 § 5 DDG</span></label>
+    <label class="hak"><input type="checkbox" data-hak="a4"><span>E-Mail-Adresse bei Hotmail statt beim eigenen Salon</span></label>
+  </section>
+
+  <section class="box">
+    <h2><span class="takt">3 Min</span> 3 · Die drei Schalter vorführen</h2>
+    <label class="hak"><input type="checkbox" data-hak="s1"><span><b>Feminin / Maskulin</b> — danach fragen: „Hast du eigentlich viele Männer?“</span></label>
+    <label class="hak"><input type="checkbox" data-hak="s2"><span><b>Große Schrift</b> — „Das ist für deine Kundinnen über sechzig. Ein Fingertipp.“</span></label>
+    <label class="hak"><input type="checkbox" data-hak="s3"><span><b>Stufe 3 zeigen, dann live auf Stufe 1 schalten</b> — der wichtigste Moment des Termins</span></label>
+    <div class="zitat">„Und das hier ist dieselbe Seite, wenn du nur eine ganz normale Visitenkarte willst. Nichts Technisches, nur schön. Das kostet 890 statt 1.890.“</div>
+  </section>
+
+  <section class="box">
+    <h2><span class="takt">3 Min</span> 4 · Der Preis</h2>
+    <p class="lead">Zuerst die Erwartung von Ostern auflösen — von sich aus, bevor sie es tut.</p>
+    <div class="zitat">„Eins vorweg: Im Frühjahr hätte ich dir die Seite geschenkt, da wärst du Testsalon in einem großen Projekt gewesen und ich hätte von deinem Namen profitiert. Das Projekt habe ich eingestellt. Jetzt baue ich etwas, das nur dir gehört. Dafür mache ich dir einen Freundschaftspreis, aber nicht null.“</div>
+    <div class="preiskarten">
+      <div class="pk"><b>Stufe 1 · Visitenkarte</b><span class="zahl">890 €</span><small>einmalig · Markt 1.500–2.200 €</small></div>
+      <div class="pk pk--tipp"><b>Stufe 2 · Komfort</b><span class="zahl">1.290 €</span><small>einmalig · Markt 2.500–3.800 €</small></div>
+      <div class="pk"><b>Stufe 3 · Vollausbau</b><span class="zahl">1.890 €</span><small>einmalig · ohne laufende Serverkosten</small></div>
+    </div>
+    <div class="zitat">„Bei einer Münchner Agentur zahlst du 2.500 bis 3.800. Bei mir 1.290, und das erste Jahr Betrieb schenke ich dir. Das sind rund 1.400 Euro, die ich nicht nehme. Laufend sind es 19 Euro im Monat.“</div>
+    <p class="lead" style="margin-bottom:0"><b>Untergrenze: 890 €.</b> Darunter wird nicht verkauft. Weniger Umfang ja, weniger Geld für denselben Umfang nein.</p>
+  </section>
+
+  <section class="box">
+    <h2><span class="takt">3 Min</span> 5 · Die Supportfrage</h2>
+    <p class="lead">Nicht fragen „willst du Support“ — drei Modelle vorlegen und eines empfehlen.</p>
+    <div class="preiskarten">
+      <div class="pk pk--tipp"><b>Selbst machen</b><span class="zahl">0 €</span><small>Eingabeseite für Preise, Zeiten, Urlaub, Fotos</small></div>
+      <div class="pk"><b>Auf Zuruf</b><span class="zahl">20 €</span><small>je angefangene 15 Minuten, nur bei Bedarf</small></div>
+      <div class="pk"><b>Pauschale</b><span class="zahl">39 €</span><small>im Monat, 30 Minuten inklusive</small></div>
+    </div>
+    <div class="zitat">„Preise und Urlaub ändern sich ja ständig. Drei Möglichkeiten: Du machst es selbst, kostet nichts extra. Oder du schreibst mir, dann rechne ich in Viertelstunden ab. Oder pauschal 39 im Monat. Ich würde dir das Erste empfehlen — dann bist du von niemandem abhängig, auch nicht von mir.“</div>
+  </section>
+
+  <section class="box">
+    <h2>Wenn sie sagt …</h2>
+    <div class="einwand">
+      <div class="sie">„Das ist zu teuer.“</div>
+      <div>„Zu teuer im Vergleich wozu? Sag mir, wo du gedacht hättest, dass es liegt.“ Erst wenn eine Zahl im Raum steht, den <b>Umfang</b> reduzieren — nie den Preis für denselben Umfang.</div>
+      <div class="sie">„Ich dachte, du machst das umsonst.“</div>
+      <div>Ruhig die Oster-Sache erklären, ohne Vorwurf. Das Projekt gab es wirklich, und es ist wirklich eingestellt.</div>
+      <div class="sie">„Ich brauch das alles gar nicht.“</div>
+      <div>„Dann nehmen wir Stufe 1.“ Schalter umlegen. <b>Weniger verkaufen ist besser als nichts verkaufen.</b></div>
+      <div class="sie">„Meine Seite reicht doch.“</div>
+      <div>Nicht streiten. Variante 0 und C nebeneinander aufs iPad. Das Bild entscheidet, nicht das Argument.</div>
+      <div class="sie">„Ich muss das überlegen.“</div>
+      <div>„Klar. Ich schick dir den Link, schau in Ruhe. Sagen wir Montag?“ — <b>Datum vereinbaren</b>, nicht drängen.</div>
+      <div class="sie">„Verrechnen wir das mit Haarschnitten?“</div>
+      <div>„Lieber nicht, sonst weiß am Ende keiner mehr, wer wem was schuldet. Ich zahl meine Termine normal weiter, du zahlst die Arbeit auf Rechnung.“</div>
+      <div class="sie">„Was, wenn ich weg will?“</div>
+      <div>„Dann kriegst du alle Dateien, ohne Diskussion. Die Domain gehört sowieso dir.“</div>
+      <div class="sie">„Online buchen wie bei anderen?“</div>
+      <div>„Ja, aber das ist ein fremdes System für 20 bis 70 Euro im Monat. Frag mal, ob e-cut das schon kann — dann zahlst du es vielleicht schon.“</div>
+      <div class="sie">„Kriegt ihr auch KI-Bilder hin?“</div>
+      <div>„Technisch ja, dafür braucht es einen Server mit Grafikkarte, der kostet laufend. Lass uns erst die Seite machen, das ist später jederzeit dranzuhängen.“</div>
+    </div>
+  </section>
+
+  <h2 style="font-size:26px; margin:34px 0 14px">Fragenkatalog — Antworten antippen</h2>
+  <div id="katalog"></div>
+
+  <section class="box">
+    <h2>Danach, noch am selben Tag</h2>
+    <label class="hak"><input type="checkbox" data-hak="n1"><span>Link per WhatsApp an Rena schicken</span></label>
+    <label class="hak"><input type="checkbox" data-hak="n2"><span>Antworten sichern, solange sie frisch sind</span></label>
+    <label class="hak"><input type="checkbox" data-hak="n3"><span>Bei Zusage: Angebot schreiben — Umfang, Preis, Supportmodell, Terminplan</span></label>
+    <label class="hak"><input type="checkbox" data-hak="n4"><span>Bei Vertagung: vereinbartes Datum als Erinnerung eintragen</span></label>
+  </section>
+
+</div>
+
+<div class="aktionsleiste">
+  <div class="innen">
+    <span class="zaehler" id="zaehler">—</span>
+    <button class="knopf knopf--klar" id="bKopieren">Als Text kopieren</button>
+    <button class="knopf" id="bSenden">An mich per WhatsApp</button>
+  </div>
+</div>
+
+<script src="../assets/salon-data.js"></script>
+<script src="../assets/basis.js"></script>
+<script>
+(function(){
+var B = window.Basis;
+B.leuchtkasten();
+
+var SP = "rena_termin_2026_12_04";
+var daten = {};
+try{ daten = JSON.parse(localStorage.getItem(SP) || "{}"); }catch(e){}
+function sichern(){ try{ localStorage.setItem(SP, JSON.stringify(daten)); }catch(e){} zaehlen(); }
+
+/* Fragenkatalog */
+var BLOECKE = [
+ { t:"A · Welcher Entwurf", f:[
+   { id:"a1", q:"Welcher gefällt Ihnen am besten?", o:["0 Bestand","A Atelier","B Kachelwand","C Pur"] },
+   { id:"a2", q:"Welcher passt besser zu Ihrer Kundschaft als zu Ihnen selbst?", o:["0 Bestand","A Atelier","B Kachelwand","C Pur","Derselbe"] },
+   { id:"a3", q:"Was würden Sie sofort ändern?", frei:true },
+   { id:"a4", q:"Was darf auf keinen Fall verschwinden?", frei:true },
+   { id:"a5", q:"Gibt es eine Friseurseite, die Ihnen gefällt?", frei:true }
+ ]},
+ { t:"B · Stil und Ansprache", f:[
+   { id:"b1", q:"Umschalter Feminin / Maskulin behalten?", o:["Ja, unbedingt","Nein, einheitlich","Nein, nur dunkel"] },
+   { id:"b2", q:"Wenn einheitlich: hell und warm oder dunkel und edel?", o:["Hell","Dunkel","Egal"] },
+   { id:"b3", q:"Sie oder Du?", o:["Sie","Du"] },
+   { id:"b4", q:"Komfort-Schalter für große Schrift sichtbar lassen?", o:["Ja","Nein"] },
+   { id:"b5", q:"Logo in hoher Auflösung vorhanden?", o:["Ja","Nein","Muss gesucht werden"] },
+   { id:"b6", q:"Alter Name „Coiffeur La Beauté“ komplett raus?", o:["Ja","Nein"] }
+ ]},
+ { t:"C · Funktionen", f:[
+   { id:"c1",  q:"Anrufen und WhatsApp mit einem Tipp", o:["Muss","Vielleicht","Nein"] },
+   { id:"c2",  q:"Terminanfrage mit Kalender", o:["Muss","Vielleicht","Nein"] },
+   { id:"c3",  q:"Preisrechner mit Zusatzleistungen", o:["Muss","Vielleicht","Nein"] },
+   { id:"c4",  q:"Fragen-Assistent", o:["Muss","Vielleicht","Nein"] },
+   { id:"c5",  q:"Galerie mit Filter und Großansicht", o:["Muss","Vielleicht","Nein"] },
+   { id:"c6",  q:"Team mit Fotos", o:["Muss","Vielleicht","Nein"] },
+   { id:"c7",  q:"Produktwelt La Biosthétique", o:["Muss","Vielleicht","Nein"] },
+   { id:"c8",  q:"Gutscheine", o:["Muss","Vielleicht","Nein"] },
+   { id:"c9",  q:"Stellenanzeigen mit Kurzbewerbung", o:["Muss","Vielleicht","Nein"] },
+   { id:"c10", q:"Haar-Check vor dem Termin", o:["Muss","Vielleicht","Nein"] },
+   { id:"c11", q:"Farbweg-Rechner", o:["Muss","Vielleicht","Nein"] },
+   { id:"c12", q:"Wunschlook-Notiz", o:["Muss","Vielleicht","Nein"] },
+   { id:"c13", q:"Echte Online-Buchung (20–70 €/Monat extra)", o:["Muss","Vielleicht","Nein"] },
+   { id:"c14", q:"Echte KI-Bilder (eigenes Zusatzpaket)", o:["Muss","Vielleicht","Nein"] },
+   { id:"c15", q:"Vermissen Sie etwas von Ihrer jetzigen Seite?", frei:true }
+ ]},
+ { t:"D · Fakten-Check", f:[
+   { id:"d1", q:"Öffnungszeiten Stand Dezember 2026 (Mo bis So)", frei:true },
+   { id:"d2", q:"Arbeiten alle vier noch? Rena · Mariia · Antonija · Faris", frei:true },
+   { id:"d3", q:"Preise von leistungen.html noch gültig für 2027?", o:["Ja","Erhöhung geplant","Schicke neue Liste"] },
+   { id:"d4", q:"Weiterhin ausschließlich La Biosthétique?", o:["Ja","Nein, zusätzlich"] },
+   { id:"d5", q:"Storno 24 Stunden und 50 % noch aktuell?", o:["Ja","Geändert"] },
+   { id:"d6", q:"USt-IdNr. DE247994288 unverändert?", o:["Ja","Nein"] },
+   { id:"d7", q:"Seit wann gibt es den Salon wirklich?", frei:true },
+   { id:"d8", q:"Gutscheine ab 25 €, drei Jahre gültig — stimmt das?", o:["Ja","Geändert"] }
+ ]},
+ { t:"E · Fotos", f:[
+   { id:"e1", q:"Aktuelle Fotos vorhanden?", o:["Ja, schicke ich","Nein"] },
+   { id:"e2", q:"Kleines Shooting in Ordnung? (12 Bilder, 350–700 €)", o:["Ja","Nein","Später"] },
+   { id:"e3", q:"Einwilligung der abgebildeten Personen möglich?", o:["Ja","Muss geklärt werden"] },
+   { id:"e4", q:"Vorher-Nachher-Bilder gewünscht?", o:["Ja","Nein"] }
+ ]},
+ { t:"F · Technik rundherum", f:[
+   { id:"f1", q:"Wer verwaltet die Domain heute?", frei:true },
+   { id:"f2", q:"Eigene Salon-E-Mail statt Hotmail?", o:["Ja","Nein"] },
+   { id:"f3", q:"Zahlen Sie für die jetzige Seite monatlich etwas?", frei:true },
+   { id:"f4", q:"Google-Unternehmensprofil vorhanden und Zugang da?", o:["Ja","Nein","Weiß nicht"] },
+   { id:"f5", q:"Hat e-cut ein Online-Buchungsmodul, und was kostet es?", frei:true }
+ ]},
+ { t:"G · Rechtliches", f:[
+   { id:"g1", q:"Produkte online verkaufen oder planen?", o:["Nein","Ja"] },
+   { id:"g2", q:"Geprüfte Rechtstexte vorhanden?", o:["Ja","Nein","Weiß nicht"] }
+ ]},
+ { t:"H · Paket und Support", f:[
+   { id:"h1", q:"Welche Ausbaustufe?", o:["1 · 890 €","2 · 1.290 €","3 · 1.890 €","Noch offen"] },
+   { id:"h2", q:"Wie sollen Änderungen laufen?", o:["Selbst machen","Auf Zuruf 20 €/15 Min","Pauschale 39 €/Monat","Noch offen"] },
+   { id:"h3", q:"Betrieb 19 €/Monat in Ordnung?", o:["Ja","Nein"] },
+   { id:"h4", q:"Zahlung", o:["50 / 50","Drei Raten","Anders"] },
+   { id:"h5", q:"Referenz, Fußzeilen-Hinweis und zwei Empfehlungen?", o:["Ja, alles","Teilweise","Nein"] }
+ ]},
+ { t:"I · Zeitplan", f:[
+   { id:"i1", q:"Bis wann soll die Seite live sein?", frei:true },
+   { id:"i2", q:"Wann kommen Fotos und bestätigte Daten?", frei:true },
+   { id:"i3", q:"Entscheidet jemand mit?", frei:true },
+   { id:"i4", q:"Vereinbarte Rückmeldung bis wann?", frei:true }
+ ]}
+];
+
+document.getElementById("katalog").innerHTML = BLOECKE.map(function(b){
+  return '<details><summary>'+b.t+' <span style="color:var(--tx3); font-weight:400; font-size:13px">'+b.f.length+' Fragen</span></summary><div class="inhalt">'
+   + b.f.map(function(f,i){
+      return '<div class="frage"><p class="frage__t"><i>'+(i+1)+'</i>'+B.esc(f.q)+'</p>'
+        + (f.o ? '<div class="opt">'+f.o.map(function(o){
+             return '<button type="button" data-f="'+f.id+'" data-o="'+B.esc(o)+'" aria-pressed="false">'+B.esc(o)+'</button>'; }).join("")+'</div>' : '')
+        + '<input class="notiz" data-notiz="'+f.id+'" placeholder="Notiz">'
+        + '</div>';
+     }).join("")
+   + '</div></details>';
+}).join("");
+
+/* Zustand wiederherstellen */
+function herstellen(){
+  document.querySelectorAll("[data-hak]").forEach(function(c){ c.checked = !!daten["hak_"+c.getAttribute("data-hak")]; });
+  document.querySelectorAll("[data-f]").forEach(function(b){
+    b.setAttribute("aria-pressed", String(daten[b.getAttribute("data-f")] === b.getAttribute("data-o")));
+  });
+  document.querySelectorAll("[data-notiz]").forEach(function(i){ i.value = daten["n_"+i.getAttribute("data-notiz")] || ""; });
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-f]");
+  if(b){
+    var f = b.getAttribute("data-f"), o = b.getAttribute("data-o");
+    daten[f] = (daten[f] === o) ? null : o;
+    document.querySelectorAll('[data-f="'+f+'"]').forEach(function(x){
+      x.setAttribute("aria-pressed", String(daten[f] === x.getAttribute("data-o")));
+    });
+    sichern();
+  }
+});
+document.addEventListener("change", function(e){
+  var c = e.target.closest("[data-hak]");
+  if(c){ daten["hak_"+c.getAttribute("data-hak")] = c.checked; sichern(); }
+});
+document.addEventListener("input", function(e){
+  var i = e.target.closest("[data-notiz]");
+  if(i){ daten["n_"+i.getAttribute("data-notiz")] = i.value; sichern(); }
+});
+
+function zaehlen(){
+  var gesamt = 0, beantwortet = 0;
+  BLOECKE.forEach(function(b){ b.f.forEach(function(f){
+    gesamt++;
+    if(daten[f.id] || (daten["n_"+f.id] && daten["n_"+f.id].trim())) beantwortet++;
+  });});
+  var kern = ["k1","k2","k3","k4","k5"].filter(function(k){ return daten["hak_"+k]; }).length;
+  document.getElementById("zaehler").innerHTML =
+    '<b>'+beantwortet+'</b> von '+gesamt+' Fragen · Kernpunkte <b>'+kern+'</b>/5';
+}
+
+function protokoll(){
+  var z = ["Rena-Termin 04.12.2026 — Antworten", ""];
+  BLOECKE.forEach(function(b){
+    var teil = [];
+    b.f.forEach(function(f){
+      var a = daten[f.id], n = (daten["n_"+f.id]||"").trim();
+      if(a || n) teil.push("• " + f.q + ": " + [a, n].filter(Boolean).join(" — "));
+    });
+    if(teil.length){ z.push(b.t.toUpperCase()); z = z.concat(teil); z.push(""); }
+  });
+  var offen = [];
+  [["k1","Welcher Entwurf"],["k2","Welche Ausbaustufe"],["k3","Welches Supportmodell"],
+   ["k4","Echte Öffnungszeiten"],["k5","Fotos oder Shooting"]].forEach(function(k){
+    if(!daten["hak_"+k[0]]) offen.push(k[1]);
+  });
+  if(offen.length){ z.push("NOCH OFFEN: " + offen.join(", ")); }
+  else { z.push("Alle fünf Kernpunkte geklärt."); }
+  return z.join("\n");
+}
+
+document.getElementById("bKopieren").onclick = function(){
+  var t = protokoll(), b = this;
+  function fertig(){ var alt = b.textContent; b.textContent = "Kopiert"; setTimeout(function(){ b.textContent = alt; }, 1600); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(fertig, ersatz);
+  } else ersatz();
+  function ersatz(){
+    var ta = document.createElement("textarea");
+    ta.value = t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); fertig(); }catch(e){ window.prompt("Zum Kopieren markieren:", t); }
+    ta.remove();
+  }
+};
+document.getElementById("bSenden").onclick = function(){
+  window.open("https://wa.me/?text=" + encodeURIComponent(protokoll()), "_blank", "noopener");
+};
+
+herstellen(); zaehlen();
+})();
+</script>
+</body>
+</html>

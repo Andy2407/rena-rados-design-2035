@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de" data-stil="feminin" data-komfort="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Funktions-Baukasten — was Rena bekommen kann, und was es wirklich kostet</title>
+<link rel="stylesheet" href="../assets/basis.css">
+<style>
+body{background:var(--bg2)}
+.doc{width:min(880px,92vw); margin-inline:auto; padding:26px 0 80px; font-size:16.5px; line-height:1.72}
+.doc h1{font-size:clamp(28px,5vw,42px); letter-spacing:-.02em; margin:0 0 20px}
+.doc h2{font-size:clamp(22px,3.2vw,30px); margin:44px 0 14px; padding-top:22px; border-top:1px solid var(--linie)}
+.doc h3{font-size:20px; margin:28px 0 10px; font-family:var(--sans); font-weight:700}
+.doc h4{font-size:16px; margin:20px 0 8px; font-family:var(--sans); font-weight:700; color:var(--ak)}
+.doc p{margin:0 0 1em}
+.doc ul,.doc ol{margin:0 0 1em; padding-left:1.3em}
+.doc li{margin-bottom:.45em}
+.doc blockquote{border-left:3px solid var(--ak); background:var(--karte); margin:18px 0;
+  padding:15px 20px; border-radius:0 12px 12px 0; color:var(--tx2)}
+.doc blockquote p:last-child{margin-bottom:0}
+.doc table{width:100%; border-collapse:collapse; margin:18px 0; font-size:15px; display:block; overflow-x:auto}
+.doc th{text-align:left; font-size:11.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--tx3);
+  padding:9px 12px 9px 0; border-bottom:2px solid var(--ak); white-space:nowrap}
+.doc td{padding:11px 12px 11px 0; border-bottom:1px solid var(--linie); vertical-align:top}
+.doc hr{border:0; border-top:1px solid var(--linie); margin:34px 0}
+.doc code{background:var(--karte); border:1px solid var(--linie); border-radius:5px; padding:2px 6px; font-size:.88em}
+.doc a{color:var(--ak)}
+.zurueck{display:inline-flex; margin-bottom:22px}
+</style>
+</head>
+<body><div class="doc">
+<a class="knopf knopf--klar zurueck" href="./index.html">&lsaquo; Interne Unterlagen</a>
+<h1>Funktions-Baukasten — was Rena bekommen kann, und was es wirklich kostet</h1>
+<p><strong>Stand:</strong> 03.12.2026 <strong>Kernaussage für das Gespräch:</strong> Fast alles, was früher unter „Workflows“ lief, braucht heute <strong>keinen Server mehr</strong>. Es rechnet im Handy der Kundin. Das heißt: <strong>keine laufenden Kosten, kein Ausfall, keine Datenweitergabe.</strong> Nur zwei Dinge kosten wirklich jeden Monat Geld — eine echte Online-Buchung mit Kalenderabgleich und echte KI-Bilder. Alles andere nicht.</p>
+<hr>
+<h2>1. Warum das alte System nicht einfach weiterläuft</h2>
+<p>Die bestehende Seite ruft an zwölf Stellen ein Hintergrundsystem auf. Geprüft am 03.12.2026:</p>
+<table><thead><tr><th>Was aufgerufen wird</th><th>Antwort heute</th><th>Folge</th></tr></thead><tbody><tr><td><code>api.casa2035.de/rest/v1/*</code> (Datenbank)</td><td><strong>502</strong></td><td>Preise, Team und Stellen laden nicht</td></tr><tr><td><code>api.casa2035.de/webhook/*</code> (fünf Arbeitsabläufe)</td><td><strong>404</strong></td><td>Termin, Haaranalyse, Farbcode, Wunschfrisur tot</td></tr><tr><td>Feedback-Fenster über einen Fremddienst</td><td>aktiv im Code</td><td>gehört nicht auf eine Salonseite</td></tr></tbody></table>
+<p>Das Projekt dahinter ist abgeschaltet. Die Entwürfe hier bauen deshalb alles neu auf — <strong>ohne Datenbank, ohne Arbeitsablauf-Server.</strong></p>
+<hr>
+<h2>2. Die drei Ausbaustufen (im Entwurf live umschaltbar)</h2>
+<h3>Stufe 1 — Visitenkarte</h3>
+<p><em>Die „stinknormale Landingpage“, nur handwerklich sauber gemacht.</em></p>
+<table><thead><tr><th>Funktion</th><th>Läuft wie</th><th>Laufende Kosten</th></tr></thead><tbody><tr><td>Anrufen mit einem Fingertipp</td><td>Telefonlink</td><td>keine</td></tr><tr><td>WhatsApp mit vorgeschriebenem Text</td><td>Link zu WhatsApp</td><td>keine</td></tr><tr><td>Route öffnen</td><td>Kartenlink</td><td>keine</td></tr><tr><td>Vollständige Preisliste zum Lesen</td><td>fest in der Seite</td><td>keine</td></tr><tr><td>Leistungsbeschreibungen</td><td>fest in der Seite</td><td>keine</td></tr><tr><td>Team und Bilder</td><td>fest in der Seite</td><td>keine</td></tr><tr><td>Öffnungszeiten</td><td>fest in der Seite</td><td>keine</td></tr><tr><td>Impressum, Datenschutz, Stornobedingungen</td><td>fest in der Seite</td><td>keine</td></tr><tr><td>Anfahrt mit 2-Klick-Karte</td><td>Karte lädt erst auf Klick</td><td>keine</td></tr></tbody></table>
+<p><strong>Gesamt laufend: nur Hosting und Domain.</strong></p>
+<hr>
+<h3>Stufe 2 — Komfort</h3>
+<p><em>Alles aus Stufe 1, plus das, was Anrufe spart. Rechnet im Gerät der Kundin.</em></p>
+<table><thead><tr><th>Funktion</th><th>Was sie Rena bringt</th><th>Läuft wie</th><th>Laufende Kosten</th></tr></thead><tbody><tr><td><strong>Terminanfrage mit Kalender</strong></td><td>Kundin wählt Tag und Uhrzeit, Ruhetage sind gesperrt; die fertige Anfrage kommt als WhatsApp oder E-Mail an</td><td>im Gerät zusammengebaut, dann abgeschickt</td><td><strong>keine</strong></td></tr><tr><td><strong>Preisrechner</strong></td><td>Kundin sieht vorher, was ihre Länge kostet, inklusive Zusatzpflege — weniger Diskussion am Stuhl</td><td>im Gerät gerechnet</td><td><strong>keine</strong></td></tr><tr><td><strong>Leistungs-Details</strong></td><td>Jede Zeile öffnet Beschreibung, Dauer und Preis</td><td>fest in der Seite</td><td><strong>keine</strong></td></tr><tr><td><strong>Live-Öffnungsanzeige</strong></td><td>„Jetzt geöffnet bis 18:30“ statt Tabelle lesen</td><td>Uhrzeit des Geräts</td><td><strong>keine</strong></td></tr><tr><td><strong>Fragen-Assistent</strong></td><td>Beantwortet die zwölf häufigsten Fragen: Preise, Storno, Parken, Marke, Größen M/L/XL</td><td>feste Antworten, keine erfundenen</td><td><strong>keine</strong></td></tr><tr><td><strong>Galerie mit Filter und Großansicht</strong></td><td>Arbeiten nach Kategorie zeigen</td><td>fest in der Seite</td><td><strong>keine</strong></td></tr><tr><td><strong>Gutschein-Hinweis</strong></td><td>ab 25 €, drei Jahre gültig</td><td>fest in der Seite</td><td><strong>keine</strong></td></tr><tr><td><strong>Stellenanzeigen mit Kurzbewerbung</strong></td><td>Bewerbung per WhatsApp in einem Schritt</td><td>Link zu WhatsApp</td><td><strong>keine</strong></td></tr><tr><td><strong>Produktwelt La Biosthétique</strong></td><td>Acht Linien erklärt, zum Nachkaufen im Salon</td><td>fest in der Seite</td><td><strong>keine</strong></td></tr></tbody></table>
+<p><strong>Gesamt laufend: weiterhin nur Hosting und Domain.</strong></p>
+<blockquote><p><strong>Das ist das stärkste Argument im Gespräch:</strong> Stufe 2 fühlt sich an wie ein teures Buchungssystem, kostet aber monatlich keinen Cent extra. Der Unterschied: Es <strong>bucht</strong> nicht selbst, es <strong>bereitet vor</strong>. Rena behält die Hand drauf.</p></blockquote>
+<hr>
+<h3>Stufe 3 — Vollausbau 2035</h3>
+<p><em>Die Beratung beginnt vor dem Termin. Auch hier: kein Server, kein Foto verlässt das Gerät.</em></p>
+<table><thead><tr><th>Funktion</th><th>Was sie Rena bringt</th><th>Grenze, die ehrlich benannt wird</th></tr></thead><tbody><tr><td><strong>Haar-Check in drei Fragen</strong></td><td>Liefert Pflegelinie und passende Behandlung samt Aufpreis und Zeit — die Kundin kommt vorbereitet und bucht öfter eine Zusatzpflege</td><td>Vorschlag, keine Diagnose</td></tr><tr><td><strong>Farbweg-Rechner</strong></td><td>Von Stufe zu Stufe: zeigt, welche Technik realistisch ist und <strong>ob es in einem Termin geht</strong> — nimmt die häufigste Enttäuschung vorweg</td><td>Richtwert, die Haardiagnose entscheidet</td></tr><tr><td><strong>Wunschlook-Notiz</strong></td><td>Kundin beschreibt ihren Wunsch, es entsteht eine Notiz für den Termin, per WhatsApp oder ausgedruckt</td><td>kein Bildgenerator</td></tr></tbody></table>
+<p><strong>Gesamt laufend: weiterhin nur Hosting und Domain.</strong></p>
+<hr>
+<h2>3. Was wirklich jeden Monat Geld kostet (bewusst außerhalb der Stufen)</h2>
+<table><thead><tr><th>Funktion</th><th>Warum es kostet</th><th>Realistische Kosten</th><th>Wer zahlt</th></tr></thead><tbody><tr><td><strong>Echte Online-Buchung rund um die Uhr</strong> mit Abgleich an Schichtplan und Kasse</td><td>Braucht ein fremdes Buchungssystem (e-cut-Modul, Shore, Timify, Calenso). Wir binden nur das fertige Fenster sauber ein.</td><td><strong>20–70 €/Monat</strong></td><td>Vertrag läuft direkt auf Rena</td></tr><tr><td><strong>Echte KI-Bilder</strong> (Wunschfrisur auf dem eigenen Foto)</td><td>Braucht eine Grafikkarte im Rechenzentrum, die pro Stunde kostet, plus Einwilligung und Löschkonzept für Kundenfotos</td><td><strong>Server rund 0,79 €/Stunde Laufzeit</strong> plus einmalige Einrichtung</td><td>Zusatzpaket, nur auf ausdrücklichen Wunsch</td></tr><tr><td><strong>Erinnerungen und Newsletter</strong></td><td>Versanddienst mit DSGVO-Vertrag</td><td>ab <strong>0–25 €/Monat</strong> je Menge</td><td>Zusatzpaket</td></tr><tr><td><strong>Automatische Bewertungsbitte nach dem Termin</strong></td><td>Hängt am Buchungssystem</td><td>im Buchungssystem enthalten</td><td>—</td></tr></tbody></table>
+<blockquote><p><strong>Empfehlung:</strong> Diese vier Punkte morgen <strong>nicht</strong> verkaufen. Nur zeigen, dass sie vorbereitet sind. Erst wenn Rena selbst nach Live-Buchung fragt, rechnen.</p></blockquote>
+<hr>
+<h2>4. Der Vergleich, der Rena interessiert</h2>
+<p>Ihr heutiges Kassensystem heißt <strong>e-cut</strong>. Marktübliche Buchungslösungen für Salons:</p>
+<table><thead><tr><th>Anbieter</th><th>Grundkosten</th><th>Besonderheit</th></tr></thead><tbody><tr><td>Eigene Seite Stufe 2 (dieser Entwurf)</td><td><strong>0 €/Monat</strong> zusätzlich</td><td>Anfrage statt Buchung, Rena bestätigt persönlich</td></tr><tr><td>Shore / Timify / Calenso</td><td>20–70 €/Monat</td><td>echter Kalender, Erinnerungen</td></tr><tr><td>Marktplätze wie Treatwell</td><td>oft <strong>20–35 % Provision</strong> je vermitteltem Termin</td><td>bringt fremde Laufkundschaft, kostet Marge</td></tr></tbody></table>
+<p><strong>Satz für das Gespräch:</strong> „Du zahlst bei keiner Variante Provision. Entweder gar nichts im Monat, dann bestätigst du selbst — oder zwanzig bis siebzig Euro, dann bucht der Kalender allein.“</p>
+<hr>
+<h2>5. Was aus dem alten System bewusst nicht übernommen wird</h2>
+<table><thead><tr><th>Alt</th><th>Warum es weg ist</th></tr></thead><tbody><tr><td>Kundenkonto mit Passwort</td><td>Niemand legt für einen Friseur ein Konto an. Erzeugt nur Datenschutzpflichten.</td></tr><tr><td>Passwortsperre vor der ganzen Seite</td><td>Eine Salonseite muss offen sein.</td></tr><tr><td>Feedback-Fenster an einen Fremddienst</td><td>Gehört in ein internes Werkzeug, nicht auf die Kundenseite.</td></tr><tr><td>Cookie-Banner</td><td>Es gibt keine Cookies, die eine Einwilligung bräuchten. Ein Banner ohne Grund schadet nur.</td></tr><tr><td>Schlüssel und Token im Quelltext</td><td>Sicherheitsfehler. In allen Entwürfen entfernt.</td></tr></tbody></table></div>
+<script src="../assets/salon-data.js"></script>
+<script src="../assets/basis.js"></script>
+<script>document.documentElement.setAttribute('data-stil', (JSON.parse(localStorage.getItem('rena_entwurf_2035')||'{}').stil)||'feminin');</script>
+</body></html>

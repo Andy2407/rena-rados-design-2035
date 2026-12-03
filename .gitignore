@@ -1,0 +1,4 @@
+# Quelldokumente bleiben lokal — die lesbaren Fassungen liegen im internen Ordner
+docs/
+_archiv/
+.DS_Store

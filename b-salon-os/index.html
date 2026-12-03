@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="de" data-stil="maskulin" data-stufe="3" data-komfort="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Entwurf B — Salon 2035 · Rena Rados Friseure</title>
+<meta name="description" content="Gestaltungsentwurf B für Rena Rados Friseure, München Maxvorstadt. Unverbindlicher Entwurf, nicht die Live-Seite.">
+<link rel="stylesheet" href="../assets/basis.css">
+<style>
+/* ===== B — SALON 2035: Kachelwand, alles auf einen Blick ===== */
+body{ background:var(--bg) }
+.os{ width:min(1340px,94vw); margin-inline:auto; padding:22px 0 80px }
+
+/* Statusband oben */
+.band{ display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  padding:13px 20px; border:1px solid var(--linie); border-radius:999px; background:var(--karte);
+  font-size:12.5px; letter-spacing:.06em; margin-bottom:22px; box-shadow:var(--schatten) }
+.band__os{ font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--ak); font-size:11.5px }
+.band__st{ display:flex; align-items:center; gap:8px; color:var(--tx2) }
+.band__uhr{ font-variant-numeric:tabular-nums; font-weight:700; color:var(--tx); margin-left:auto }
+.band__ort{ color:var(--tx3) }
+@media(max-width:620px){ .band{ border-radius:var(--r); padding:13px 16px } .band__uhr{ margin-left:0 } }
+
+/* Kachelwand */
+.wand{ display:grid; gap:14px; grid-template-columns:repeat(4,1fr); grid-auto-rows:minmax(132px,auto) }
+@media(max-width:1100px){ .wand{ grid-template-columns:repeat(2,1fr) } }
+@media(max-width:620px){ .wand{ grid-template-columns:1fr } }
+.k{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--r-gross);
+  padding:22px 24px; position:relative; overflow:hidden; display:flex; flex-direction:column;
+  transition:transform var(--tempo), border-color var(--tempo), box-shadow var(--tempo) }
+button.k, a.k{ text-align:left; cursor:pointer; font:inherit; color:inherit; text-decoration:none; width:100% }
+button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); box-shadow:var(--schatten) }
+.k__nr{ position:absolute; top:14px; right:18px; font-size:10.5px; letter-spacing:.2em; color:var(--tx3); font-weight:700 }
+.k__ue{ font-size:10.5px; letter-spacing:.21em; text-transform:uppercase; color:var(--ak); font-weight:800; margin:0 0 10px }
+.k__t{ font-family:var(--serif); font-size:24px; line-height:1.14; margin:0 0 8px }
+.k__p{ font-size:14px; color:var(--tx2); margin:0 }
+.k__gross{ font-family:var(--serif); font-size:clamp(34px,4vw,50px); line-height:1; margin:6px 0 4px }
+.k--w2{ grid-column:span 2 } .k--w3{ grid-column:span 3 } .k--w4{ grid-column:span 4 }
+.k--h2{ grid-row:span 2 }
+@media(max-width:1100px){ .k--w3,.k--w4{ grid-column:span 2 } }
+@media(max-width:620px){ .k--w2,.k--w3,.k--w4{ grid-column:span 1 } .k--h2{ grid-row:span 1 } }
+
+/* Hero-Kachel */
+.k--held{ padding:0; min-height:390px; border:0 }
+.k--held img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.k--held .held__tx{ position:relative; margin-top:auto; padding:26px 28px 28px; width:100%;
+  background:linear-gradient(0deg, rgba(10,8,5,.93) 12%, rgba(10,8,5,.62) 58%, transparent) }
+.k--held h1{ font-size:clamp(31px,4.4vw,52px); color:#fff; letter-spacing:-.02em; margin:0 0 10px }
+.k--held h1 em{ font-style:italic; color:var(--gold-hell) }
+.k--held p{ color:#ddd6c6; font-size:15.5px; max-width:44ch; margin:0 0 18px }
+.k--held .marke2035{ position:absolute; top:20px; left:24px; z-index:2; display:flex; gap:9px; align-items:center;
+  font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:#fff; font-weight:700 }
+.k--held .marke2035 span{ background:var(--gold-hell); color:#1a1408; padding:4px 9px; border-radius:5px }
+
+/* Preisrechner-Kachel */
+.rechner select{ width:100%; padding:12px 13px; border-radius:10px; border:1px solid var(--linie);
+  background:var(--bg2); color:var(--tx); font:inherit; margin-bottom:9px; min-height:48px }
+.rechner__erg{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:auto; padding-top:12px; border-top:1px solid var(--linie) }
+
+/* Live-Zeiten */
+.zeitliste{ font-size:13.5px; width:100%; border-collapse:collapse; margin-top:4px }
+.zeitliste td{ padding:3px 0 }
+.zeitliste td:first-child{ color:var(--tx3); width:34px }
+.zeitliste tr[data-heute] td{ color:var(--ak); font-weight:700 }
+
+/* Galerie-Mosaik */
+.mosaik{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:12px }
+.mosaik button{ border:0; padding:0; background:none; cursor:pointer; border-radius:9px; overflow:hidden; aspect-ratio:1 }
+.mosaik img{ width:100%; height:100%; object-fit:cover; transition:transform var(--tempo) }
+.mosaik button:hover img{ transform:scale(1.07) }
+@media(max-width:620px){ .mosaik{ grid-template-columns:repeat(3,1fr) } }
+
+/* Team-Reihe */
+.reihe{ display:flex; gap:12px; overflow-x:auto; margin-top:10px; padding-bottom:6px; max-width:100% }
+.reihe figure{ flex:none; width:118px; margin:0 }
+.reihe img{ width:118px; height:148px; object-fit:cover; border-radius:12px; margin-bottom:8px }
+.reihe figcaption b{ display:block; font-size:14.5px; font-family:var(--serif) }
+.reihe figcaption span{ font-size:11.5px; color:var(--tx3) }
+
+/* Leistungsraster in der Blattansicht */
+.gruppenraster{ display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); margin-top:12px }
+.gruppenraster button{ border:1px solid var(--linie); background:var(--bg2); border-radius:13px;
+  padding:15px 16px; cursor:pointer; text-align:left; min-height:84px }
+.gruppenraster button:hover{ border-color:var(--ak) }
+.gruppenraster b{ display:block; font-family:var(--serif); font-size:16.5px; margin-bottom:5px }
+.gruppenraster span{ font-size:12.5px; color:var(--tx3) }
+
+/* Fortschrittsbalken im Haar-Check */
+.schritte{ display:flex; gap:5px; margin:0 0 14px }
+.schritte i{ flex:1; height:4px; border-radius:2px; background:var(--linie) }
+.schritte i[data-an]{ background:var(--ak) }
+.wahl{ display:grid; gap:8px; margin-bottom:12px }
+.wahl button{ border:1px solid var(--linie); background:var(--bg2); border-radius:11px; padding:14px 16px;
+  cursor:pointer; text-align:left; font-size:14.5px; min-height:50px }
+.wahl button:hover, .wahl button[aria-pressed="true"]{ border-color:var(--ak); background:rgba(184,150,46,.1) }
+
+.hinweis2035{ display:flex; gap:12px; align-items:flex-start; font-size:13px; color:var(--tx2);
+  border:1px dashed var(--linie); border-radius:var(--r); padding:14px 17px; margin-top:16px }
+.hinweis2035 b{ color:var(--ak) }
+</style>
+</head>
+<body>
+<a href="#wand" class="nurlesen">Zum Inhalt springen</a>
+
+<div class="os">
+  <div class="band">
+    <span class="band__os">Salon 2035</span>
+    <span class="band__st" id="bStatus"></span>
+    <span class="band__ort">Erzgießereistr. 51 · Maxvorstadt</span>
+    <span class="band__uhr" id="bUhr">--:--</span>
+  </div>
+
+  <main class="wand" id="wand">
+
+    <!-- 01 Hero -->
+    <section class="k k--held k--w3 k--h2">
+      <img data-stilbild data-stilbild-feminin="5c4e01abcb" data-stilbild-maskulin="793c0fde27" src="" alt="Beispielbild aus einem Salon">
+      <div class="marke2035"><span>2035</span> Rena Rados Friseure</div>
+      <div class="held__tx">
+        <h1 data-stiltext
+            data-feminin="Ihr Termin.<br>Ihr <em>Ergebnis.</em>"
+            data-maskulin="Rein, sitzen,<br><em>passt.</em>">Ihr Termin.<br>Ihr <em>Ergebnis.</em></h1>
+        <p data-stiltext
+           data-feminin="Meisterbetrieb in der Maxvorstadt. Alles, was Sie wissen wollen — Preise, Zeiten, freie Termine — steht hier offen. Ohne Anruf, ohne Warten."
+           data-maskulin="Schnitt, Kontur, Bart. Preise offen, Termin in zwei Schritten, kein Konto, keine Anmeldung.">—</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="knopf" data-termin>Termin anfragen</button>
+          <a class="knopf knopf--klar" href="tel:+49891296294" style="color:#fff; border-color:rgba(255,255,255,.4)">089 1296294</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Öffnungszeiten -->
+    <section class="k">
+      <span class="k__nr">02</span>
+      <p class="k__ue">Jetzt</p>
+      <p class="k__t" id="bOffen">—</p>
+      <table class="zeitliste" id="bZeiten"></table>
+      <div class="pruefchip" style="margin-top:11px">Zeiten bestätigen</div>
+    </section>
+
+    <!-- 03 Termin -->
+    <button class="k" data-termin>
+      <span class="k__nr">03</span>
+      <p class="k__ue">In zwei Schritten</p>
+      <p class="k__t">Termin anfragen</p>
+      <p class="k__p">Tag und Uhrzeit wählen, los. Die Bestätigung kommt persönlich zurück.</p>
+      <span class="knopf" style="margin-top:14px; align-self:flex-start; pointer-events:none">Öffnen</span>
+    </button>
+
+    <!-- 04 Preisrechner -->
+    <section class="k k--w2 rechner" data-ab="2">
+      <span class="k__nr">04</span>
+      <p class="k__ue">Was kostet es</p>
+      <select id="rLeistung" aria-label="Leistung wählen"></select>
+      <select id="rGroesse" aria-label="Haarlänge wählen"></select>
+      <div class="rechner__erg">
+        <div><span class="k__gross" id="rPreis">—</span>
+          <p class="k__p" id="rDauer">—</p></div>
+        <button class="knopf knopf--klar" id="rMehr">Details</button>
+      </div>
+    </section>
+
+    <!-- 04b Ersatz bei Stufe 1 -->
+    <a class="k k--w2" href="#preise" data-ab="1" style="display:none">
+      <span class="k__nr">04</span>
+      <p class="k__ue">Preise</p>
+      <p class="k__t">Damenschnitt ab 75 €<br>Herrenpaket ab 53 €</p>
+      <p class="k__p">Vollständige Preisliste weiter unten.</p>
+    </a>
+
+    <!-- 05 Leistungen -->
+    <button class="k k--w2" id="bLeistungen">
+      <span class="k__nr">05</span>
+      <p class="k__ue">26 Leistungen</p>
+      <p class="k__t">Schnitt · Farbe · Hair Spa · Beauty</p>
+      <p class="k__p">Alle Preise offen, gestaffelt nach Haarlänge M, L und XL. Inklusive 19 % Mehrwertsteuer.</p>
+      <div class="gruppenraster" id="bGruppen"></div>
+    </button>
+
+    <!-- 06 Haar-Check -->
+    <section class="k k--h2" data-ab="3">
+      <span class="k__nr">06</span>
+      <p class="k__ue">Haar-Check</p>
+      <div class="schritte" id="cSchritte"><i data-an></i><i></i><i></i></div>
+      <p class="k__t" id="cFrage" style="font-size:19px">—</p>
+      <div class="wahl" id="cWahl"></div>
+      <div id="cErgebnis"></div>
+    </section>
+
+    <!-- 07 Galerie -->
+    <section class="k k--w2">
+      <span class="k__nr">07</span>
+      <p class="k__ue">Arbeiten</p>
+      <p class="k__t">Aus dem Salon</p>
+      <div class="mosaik" id="bMosaik"></div>
+      <p class="k__p" style="margin-top:10px; font-size:12.5px">Beispielbilder — vor dem Livegang durch Renas eigene Fotos ersetzt.</p>
+    </section>
+
+    <!-- 08 Team -->
+    <section class="k k--w2">
+      <span class="k__nr">08</span>
+      <p class="k__ue">Wer schneidet</p>
+      <p class="k__t">Vier Hände, eine Handschrift</p>
+      <div class="reihe" id="bTeam"></div>
+      <div class="pruefchip" style="margin-top:10px">Besetzung bestätigen</div>
+    </section>
+
+    <!-- 09 Farbweg -->
+    <button class="k" id="bFarbe" data-ab="3">
+      <span class="k__nr">09</span>
+      <p class="k__ue">Farbe planen</p>
+      <p class="k__t">Wie viele Stufen heller?</p>
+      <p class="k__p">Zeigt, welche Technik realistisch ist und ob das in einem Termin geht.</p>
+      <span class="knopf knopf--klar" style="margin-top:12px; align-self:flex-start; pointer-events:none">Rechnen</span>
+    </button>
+
+    <!-- 10 Produkte -->
+    <button class="k" id="bProdukte" data-ab="2">
+      <span class="k__nr">10</span>
+      <p class="k__ue">La Biosthétique</p>
+      <p class="k__t">Pflege für zu Hause</p>
+      <p class="k__p">Acht Linien, eine davon passt. Welche, wird im Termin festgelegt.</p>
+    </button>
+
+    <!-- 11 Gutschein -->
+    <a class="k" data-ab="2" href="tel:+49891296294">
+      <span class="k__nr">11</span>
+      <p class="k__ue">Verschenken</p>
+      <p class="k__gross">ab 25 €</p>
+      <p class="k__p">Gutscheine, drei Jahre gültig. Im Salon erhältlich.</p>
+    </a>
+
+    <!-- 12 Anfahrt -->
+    <section class="k k--w2">
+      <span class="k__nr">12</span>
+      <p class="k__ue">Herkommen</p>
+      <p class="k__t">Erzgießereistr. 51</p>
+      <p class="k__p">Eingang Dachauer Str. 143 · 80335 München</p>
+      <div id="bKarte" style="margin-top:12px"></div>
+    </section>
+
+    <!-- 13 Karriere -->
+    <button class="k" id="bKarriere" data-ab="2">
+      <span class="k__nr">13</span>
+      <p class="k__ue">Arbeiten hier</p>
+      <p class="k__t">Wir suchen Handwerk</p>
+      <p class="k__p">Meisterin oder Stylist:in und Ausbildung.</p>
+      <div class="pruefchip" style="margin-top:10px">Mit Rena abstimmen</div>
+    </button>
+
+    <!-- 14 Der Standard 2035 -->
+    <section class="k k--w2">
+      <span class="k__nr">14</span>
+      <p class="k__ue">Der Standard 2035</p>
+      <p class="k__t">Was diese Seite nicht tut</p>
+      <p class="k__p">Sie zählt keine Besucher, lädt nichts von fremden Servern und setzt keine Cookies zur Wiedererkennung. Deshalb gibt es hier kein Cookie-Fenster. Die Karte von Google lädt erst auf Klick.</p>
+      <div class="hinweis2035"><b>2035</b><span>Schnell auf jedem Gerät, lesbar für jedes Alter, ohne Datenweitergabe. Das ist der Maßstab, an dem die Seite gebaut ist.</span></div>
+    </section>
+
+    <!-- 15 Preisliste komplett -->
+    <section class="k k--w4" id="preise">
+      <span class="k__nr">15</span>
+      <p class="k__ue">Vollständige Preisliste</p>
+      <p class="k__t" style="margin-bottom:14px">Alles auf einen Blick</p>
+      <div id="bPreisliste"></div>
+    </section>
+
+  </main>
+  <div id="bFuss"></div>
+</div>
+
+<script src="../assets/salon-data.js"></script>
+<script src="../assets/basis.js"></script>
+<script>
+(function(){
+var S = window.SALON, B = window.Basis;
+B.start("B — Salon 2035");
+
+/* Uhr und Status */
+function takt(){
+  var jetzt = new Date();
+  document.getElementById("bUhr").textContent =
+    jetzt.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}) + " Uhr";
+  var o = B.offenJetzt();
+  document.getElementById("bStatus").innerHTML =
+    '<span class="punkt'+(o.offen?"":" punkt--zu")+'"></span>'+o.text;
+  document.getElementById("bOffen").textContent = o.offen ? "Geöffnet" : "Geschlossen";
+}
+takt(); setInterval(takt, 20000);
+
+/* Öffnungszeiten-Tabelle */
+var heuteIdx = (new Date().getDay()+6)%7;
+document.getElementById("bZeiten").innerHTML = S.oeffnung.tage.map(function(d,i){
+  return '<tr'+(i===heuteIdx?' data-heute':'')+'><td>'+d.kurz+'</td><td>'+d.text+'</td></tr>';
+}).join("");
+
+/* Preisrechner */
+var rl = document.getElementById("rLeistung"), rg = document.getElementById("rGroesse");
+rl.innerHTML = S.gruppen.map(function(g){
+  return '<optgroup label="'+B.esc(g.titel)+'">'
+    + B.leistungenVon(g.id).map(function(l){ return '<option value="'+l.nr+'">'+B.esc(l.n)+'</option>'; }).join("")
+    + '</optgroup>';
+}).join("");
+function rechnen(){
+  var l = S.leistungen.filter(function(x){ return x.nr===rl.value; })[0];
+  var k = Object.keys(l.p);
+  if(rg.getAttribute("data-fuer") !== l.nr){
+    rg.innerHTML = k.map(function(g){
+      return '<option value="'+g+'">'+({M:"M — mittellang", L:"L — lang", XL:"XL — sehr lang oder dicht"}[g]||"Einheitspreis")+'</option>';
+    }).join("");
+    rg.setAttribute("data-fuer", l.nr);
+    rg.style.display = (k.length>1) ? "" : "none";
+  }
+  var p = l.p[rg.value!==undefined && l.p[rg.value]!==undefined ? rg.value : k[0]];
+  document.getElementById("rPreis").textContent = (l.ca?"ca. ":"") + B.eur(p);
+  document.getElementById("rDauer").textContent = "etwa " + l.d + " Minuten im Salon · inkl. 19 % MwSt";
+}
+rl.onchange = function(){ rg.removeAttribute("data-fuer"); rechnen(); };
+rg.onchange = rechnen;
+rechnen();
+document.getElementById("rMehr").onclick = function(e){ e.preventDefault(); B.zeigeLeistung(rl.value); };
+
+/* Gruppen-Raster in Kachel 05 */
+document.getElementById("bGruppen").innerHTML = S.gruppen.map(function(g){
+  var n = B.leistungenVon(g.id);
+  var ab = Math.min.apply(null, n.map(B.abPreis));
+  return '<button type="button" data-gruppe="'+g.id+'"><b>'+B.esc(g.titel)+'</b><span>'+n.length+' Leistungen · ab '+B.eur(ab)+'</span></button>';
+}).join("");
+document.getElementById("bLeistungen").addEventListener("click", function(e){
+  var g = e.target.closest("[data-gruppe]");
+  var gid = g ? g.getAttribute("data-gruppe") : null;
+  e.preventDefault();
+  zeigeGruppe(gid);
+});
+function zeigeGruppe(gid){
+  var gruppen = gid ? S.gruppen.filter(function(x){return x.id===gid;}) : S.gruppen;
+  B.oeffneBlatt(
+    '<div class="blatt__kopf"><div><div class="schild">Leistungen und Preise</div>'
+    + '<h2 style="font-size:30px; margin:14px 0 6px">'+(gid?B.esc(B.gruppe(gid).titel):"Alle Leistungen")+'</h2>'
+    + '<p class="zart" style="margin:0; font-size:14px">M mittellang · L lang · XL sehr lang oder dicht. Inklusive 19 % MwSt.</p></div>'
+    + '<button class="blatt__zu" aria-label="Schließen">&times;</button></div>'
+    + gruppen.map(function(g){
+        return (gid?"":'<p style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--tx3); font-weight:700; margin:22px 0 6px">'+B.esc(g.titel)+'</p>')
+        + B.leistungenVon(g.id).map(function(l){
+            return '<button data-leistung="'+l.nr+'" style="display:flex; justify-content:space-between; gap:14px; align-items:baseline; width:100%; '
+              + 'padding:15px 2px; border:0; border-bottom:1px solid var(--linie); background:none; cursor:pointer; text-align:left">'
+              + '<span><b style="font-family:var(--serif); font-size:17px; display:block">'+B.esc(l.n)+'</b>'
+              + '<span class="zart" style="font-size:12.5px">'+l.d+' Min</span></span>'
+              + '<b style="color:var(--ak); white-space:nowrap; font-family:var(--serif); font-size:16px">'+B.preisText(l)+'</b></button>';
+          }).join("");
+      }).join("")
+  );
+}
+
+/* Galerie-Mosaik */
+document.getElementById("bMosaik").innerHTML = S.galerie.slice(0,8).map(function(x){
+  return '<button data-gross="'+x.b+'" data-text="'+B.esc(x.t)+'" aria-label="'+B.esc(x.t)+'">'
+    + '<img src="'+B.bild(x.b)+'" alt="'+B.esc(x.t)+'" loading="lazy"></button>';
+}).join("");
+
+/* Team-Reihe */
+document.getElementById("bTeam").innerHTML = S.team.leute.map(function(p){
+  return '<figure><img src="'+B.bild(p.bild)+'" alt="'+B.esc(p.name)+'" loading="lazy">'
+    + '<figcaption><b>'+B.esc(p.name)+'</b><span>'+B.esc(p.rolle)+'</span></figcaption></figure>';
+}).join("");
+
+/* Vollständige Preisliste */
+document.getElementById("bPreisliste").innerHTML =
+  '<div style="display:grid; gap:0 36px; grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">'
+  + S.gruppen.map(function(g){
+      return '<div><p style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ak); font-weight:800; margin:16px 0 6px">'+B.esc(g.titel)+'</p>'
+        + B.leistungenVon(g.id).map(function(l){
+            return '<div style="display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--linie); font-size:14px">'
+              + '<span>'+B.esc(l.n)+'</span><b style="white-space:nowrap; color:var(--tx2)">'+B.preisText(l)+'</b></div>';
+          }).join("") + '</div>';
+    }).join("") + '</div>';
+
+/* Haar-Check in drei Schritten */
+var FRAGEN = [
+  { f:"Wie fühlt sich Ihr Haar gerade an?", a:[["gesund","Gesund und kräftig"],["trocken","Trocken und stumpf"],["brueche","Spröde, es bricht ab"],["fein","Fein, ohne Stand"]] },
+  { f:"Und die Kopfhaut?", a:[["normal","Unauffällig"],["trocken","Spannt oder juckt"],["fettig","Wird schnell fettig"],["schuppen","Schuppen"],["ausfall","Haar wird dünner"]] },
+  { f:"Was ist chemisch passiert?", a:[["nichts","Nichts"],["farbe","Regelmäßig gefärbt"],["blond","Blondiert oder Strähnen"],["viel","Mehrfach aufgehellt"]] }
+];
+var schritt = 0, antw = [];
+var PFLEGE = { gesund:"Essentiel Classic", trocken:"Structure Repair · Nourishing", brueche:"Structure Repair plus Haarschutzkomplex", fein:"Volume" };
+var KOPFL  = { normal:"", trocken:"Methode Hydratante", fettig:"Methode Stabilisante", schuppen:"Methode Pellicules", ausfall:"Methode Regenerante" };
+var KOPFB  = { normal:"", trocken:"Entspannung für die Kopfhaut", fettig:"Energie für die Kopfhaut", schuppen:"Anti-Schuppen Behandlung", ausfall:"Energie für die Kopfhaut" };
+function zeichneCheck(){
+  document.querySelectorAll("#cSchritte i").forEach(function(i,n){
+    if(n<=schritt) i.setAttribute("data-an",""); else i.removeAttribute("data-an");
+  });
+  if(schritt < FRAGEN.length){
+    document.getElementById("cFrage").textContent = FRAGEN[schritt].f;
+    document.getElementById("cWahl").innerHTML = FRAGEN[schritt].a.map(function(x){
+      return '<button type="button" data-w="'+x[0]+'">'+x[1]+'</button>';
+    }).join("");
+    document.getElementById("cErgebnis").innerHTML = "";
+  } else {
+    document.getElementById("cFrage").textContent = "Vorschlag für das Gespräch";
+    document.getElementById("cWahl").innerHTML = "";
+    var behandlungen = [];
+    if(antw[0]==="trocken") behandlungen.push("Expert Treatment Oil Therapy");
+    else if(antw[0]==="brueche") behandlungen.push("Expert Treatment 2-Phasen");
+    else behandlungen.push("Intensivhaarpflege");
+    if(KOPFB[antw[1]]) behandlungen.push(KOPFB[antw[1]]);
+    if(antw[2]==="blond" || antw[2]==="viel") behandlungen.push("Molekularer Haarschutzkomplex");
+    var preis = 0, dauer = 0;
+    behandlungen.forEach(function(n){
+      var l = S.leistungen.filter(function(x){ return x.n===n; })[0];
+      if(l){ preis += B.abPreis(l); dauer += l.d; }
+    });
+    document.getElementById("cErgebnis").innerHTML =
+      '<p class="k__p" style="margin-bottom:8px"><b style="color:var(--tx)">Pflege:</b> '+PFLEGE[antw[0]]
+      + (KOPFL[antw[1]] ? '<br><b style="color:var(--tx)">Kopfhaut:</b> '+KOPFL[antw[1]] : '')+'</p>'
+      + '<p class="k__p" style="margin-bottom:10px"><b style="color:var(--tx)">Im Salon:</b> '+behandlungen.join(", ")+'</p>'
+      + '<p class="k__gross" style="font-size:30px">+ '+B.eur(preis)+'</p>'
+      + '<p class="k__p" style="margin-bottom:12px">etwa '+dauer+' Minuten zusätzlich</p>'
+      + '<div style="display:flex; gap:8px; flex-wrap:wrap">'
+      + '<button class="knopf" data-termin="'+behandlungen[0]+'">Termin anfragen</button>'
+      + '<button class="knopf knopf--klar" id="cNeu">Noch einmal</button></div>'
+      + '<p class="zart" style="font-size:12px; margin:11px 0 0">Vorschlag auf Basis Ihrer Angaben, keine Diagnose.</p>';
+    document.getElementById("cNeu").onclick = function(){ schritt=0; antw=[]; zeichneCheck(); };
+  }
+}
+document.getElementById("cWahl").addEventListener("click", function(e){
+  var b = e.target.closest("[data-w]"); if(!b) return;
+  antw[schritt] = b.getAttribute("data-w"); schritt++; zeichneCheck();
+});
+zeichneCheck();
+
+/* Farbweg */
+document.getElementById("bFarbe").onclick = function(){
+  var von = 5, zu = 7;
+  var TON = ["#140f0c","#241a14","#3a2a1e","#543c28","#6f5134","#8d6b45","#ab8a5e","#c6a97d","#dcc79f","#eee0c0"];
+  var box = B.oeffneBlatt(
+    '<div class="blatt__kopf"><div><div class="schild">Farbe planen</div>'
+    + '<h2 style="font-size:30px; margin:14px 0 6px">Wie weit ist es bis zum Ziel?</h2>'
+    + '<p class="zart" style="margin:0; font-size:14px">1 ist tiefschwarz, 10 ist hellblond.</p></div>'
+    + '<button class="blatt__zu" aria-label="Schließen">&times;</button></div>'
+    + '<p style="font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--tx3); margin:0 0 6px">Heute</p>'
+    + '<div id="fv" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:16px"></div>'
+    + '<p style="font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--tx3); margin:0 0 6px">Ziel</p>'
+    + '<div id="fz" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:18px"></div>'
+    + '<div id="ferg"></div>');
+  function skala(el, wert, setzen){
+    el.innerHTML = TON.map(function(c,i){
+      return '<button type="button" data-s="'+(i+1)+'" aria-label="Stufe '+(i+1)+'" style="width:44px;height:44px;border-radius:9px;cursor:pointer;font-weight:700;font-size:13px;'
+        + 'background:'+c+'; color:'+(i>5?'#1d1a16':'#f4f1ea')+'; border:1px solid var(--linie);'
+        + ((i+1)===wert?'outline:3px solid var(--ak); outline-offset:2px':'')+'">'+(i+1)+'</button>';
+    }).join("");
+    el.querySelectorAll("[data-s]").forEach(function(b){ b.onclick = function(){ setzen(+b.getAttribute("data-s")); }; });
+  }
+  function rechne(){
+    skala(box.querySelector("#fv"), von, function(v){ von=v; rechne(); });
+    skala(box.querySelector("#fz"), zu,  function(v){ zu=v;  rechne(); });
+    var d = zu - von, technik, hin, nr;
+    if(d <= 0 && Math.abs(d) <= 1){ technik="Coloration Ansatz"; nr="SRV-011"; hin="Auffrischen oder minimal vertiefen. Ein Termin genügt."; }
+    else if(d < -1){ technik="Coloration Ansatz & Längen"; nr="SRV-012"; hin="Dunkler geht in einem Termin. Entscheidend ist der Unterton, damit es nicht stumpf wirkt."; }
+    else if(d === 1){ technik="Strähnen Oberkopf"; nr="SRV-015"; hin="Eine Stufe heller wirkt über feine Strähnen natürlicher als über eine Flächenfarbe."; }
+    else if(d === 2){ technik="Balayage"; nr="SRV-017"; hin="Zwei Stufen gelingen weich über die Freihandtechnik — der Ansatz wächst unauffällig heraus."; }
+    else if(d === 3){ technik="Air Touch"; nr="SRV-018"; hin="Drei Stufen sind deutlich sichtbar. Air Touch macht den Übergang besonders weich."; }
+    else { technik="Blond Ansatz & Längen"; nr="SRV-014"; hin="Mehr als drei Stufen sind in der Regel <b>nicht in einem Termin</b> zu schaffen. Realistisch sind zwei bis drei Sitzungen mit Pflege dazwischen."; }
+    var l = S.leistungen.filter(function(x){ return x.n===technik; })[0];
+    box.querySelector("#ferg").innerHTML =
+      '<div class="karte" style="padding:20px 22px; border-left:3px solid var(--ak)">'
+      + '<h3 style="font-family:var(--serif); font-size:21px; margin:0 0 9px">Von '+von+' auf '+zu+'</h3>'
+      + '<p style="font-size:14.5px; color:var(--tx2); margin-bottom:9px">'+hin+'</p>'
+      + '<p style="font-size:14.5px; margin-bottom:12px"><b>'+technik+'</b> · ab '+B.eur(B.abPreis(l))+' · etwa '+l.d+' Minuten'+(l.ca?" (Richtwert)":"")+'</p>'
+      + '<button class="knopf" data-leistung="'+nr+'">Leistung ansehen</button></div>'
+      + '<p class="zart" style="font-size:12.5px; margin:12px 0 0">Rechnerischer Richtwert. Was Ihr Haar verträgt, zeigt die Haardiagnose im Salon.</p>';
+  }
+  rechne();
+};
+
+/* Produkte */
+document.getElementById("bProdukte").onclick = function(){
+  B.oeffneBlatt('<div class="blatt__kopf"><div><div class="schild">La Biosthétique</div>'
+   + '<h2 style="font-size:30px; margin:14px 0 6px">Pflege für zu Hause</h2>'
+   + '<p class="zart" style="margin:0; font-size:14px">Welche Linie passt, wird im Termin am echten Haar festgelegt.</p></div>'
+   + '<button class="blatt__zu" aria-label="Schließen">&times;</button></div>'
+   + S.produkte.map(function(p){
+      return '<div style="padding:15px 0; border-bottom:1px solid var(--linie)">'
+       + '<b style="font-family:var(--serif); font-size:18px">'+B.esc(p.linie)+'</b>'
+       + '<p style="margin:3px 0 4px; font-size:13px; color:var(--ak)">'+B.esc(p.fuer)+'</p>'
+       + '<p style="margin:0; font-size:14px; color:var(--tx2)">'+B.esc(p.was)+'</p></div>';
+     }).join("")
+   + '<p style="margin-top:20px; font-size:14.5px">Geschenkgutscheine ab '+B.eur(25)+', drei Jahre gültig.</p>');
+};
+
+/* Karriere */
+document.getElementById("bKarriere").onclick = function(){
+  B.oeffneBlatt('<div class="blatt__kopf"><div><div class="schild">Arbeiten im Salon</div>'
+   + '<h2 style="font-size:30px; margin:14px 0 0">Wir suchen Handwerk</h2></div>'
+   + '<button class="blatt__zu" aria-label="Schließen">&times;</button></div>'
+   + S.karriere.map(function(k){
+      var t = "Guten Tag, ich interessiere mich für die Stelle: " + k.titel + ".";
+      return '<div class="karte" style="padding:20px 22px; margin-bottom:12px">'
+       + '<p style="font-size:11px; letter-spacing:.17em; text-transform:uppercase; color:var(--ak); font-weight:700; margin:0 0 7px">'+B.esc(k.art)+'</p>'
+       + '<h3 style="font-family:var(--serif); font-size:21px; margin:0 0 8px">'+B.esc(k.titel)+'</h3>'
+       + '<p style="font-size:14.5px; color:var(--tx2); margin-bottom:14px">'+B.esc(k.text)+'</p>'
+       + '<a class="knopf" style="background:#25D366; color:#063" href="'+B.watLink(t)+'" target="_blank" rel="noopener">Kurz bewerben</a></div>';
+     }).join("")
+   + '<div class="pruefchip">Offene Stellen mit Rena abstimmen</div>');
+};
+
+/* Karte und Fuß */
+B.karte(document.getElementById("bKarte"));
+document.getElementById("bFuss").innerHTML = B.fuss();
+
+/* Stufe 1: Ersatzkachel einblenden */
+function stufenSicht(){
+  var s = document.documentElement.getAttribute("data-stufe");
+  document.querySelectorAll('[data-ab="1"]').forEach(function(el){ el.style.display = (s==="1") ? "" : "none"; });
+}
+window.addEventListener("stilwechsel", stufenSicht); stufenSicht();
+})();
+</script>
+</body>
+</html>
