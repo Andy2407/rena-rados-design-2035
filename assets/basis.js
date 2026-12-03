@@ -104,7 +104,7 @@ Basis.leiste = function(name){
   el.innerHTML =
    '<div class="vl__in">'
    + '<div class="vl__marke">Entwurf <b>'+esc(name)+'</b></div>'
-   + knopfgruppe("Stil","stil",[["feminin","Feminin"],["maskulin","Maskulin"]])
+   + knopfgruppe("Welt","stil",[["feminin","Feminin"],["maskulin","Maskulin"],["kids","Kids"]])
    + knopfgruppe("Ausbaustufe","stufe",[["1","1 Visitenkarte"],["2","2 Komfort"],["3","3 Vollausbau"]])
    + knopfgruppe("Zielpublikum","publikum",[["puls","Puls"],["signatur","Signatur"],["souveraen","Souverän"]])
    + '<a class="vl__back" href="'+WURZEL+'/index.html">Übersicht &rsaquo;</a>'

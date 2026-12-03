@@ -39,7 +39,8 @@ body{
   margin:0; background:var(--bg); color:var(--tx);
   font:400 var(--grund)/var(--zeile) var(--sans);
   overflow-x:clip; -webkit-font-smoothing:antialiased;
-  transition:background var(--tempo), color var(--tempo);
+  /* Kein Uebergang auf Hintergrund und Schriftfarbe: der Weltwechsel soll
+     sofort sichtbar sein, nicht 0,45 s lang ueberblenden. */
 }
 img{max-width:100%; display:block}
 a{color:inherit}
@@ -50,6 +51,17 @@ p{margin:0 0 1em}
 .wrap{width:var(--breite); max-width:100%; margin-inline:auto}
 .nurlesen{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ak); outline-offset:3px; border-radius:4px}
+
+/* Kids — hell, freundlich, trotzdem erwachsen gestaltet.
+   Steht als dritte Welt neben feminin und maskulin. */
+[data-stil="kids"]{
+  --bg:#fffaf3; --bg2:#fff1e2; --bg3:#ffffff;
+  --tx:#2a1f16; --tx2:#5c4a38; --tx3:#7a6552;
+  --ak:#c43c18; --ak2:#246f66; --ak-tx:#ffffff;
+  --linie:#f0ddc7; --karte:#ffffff;
+  --schatten:0 2px 4px rgba(90,60,30,.05), 0 14px 42px rgba(90,60,30,.09);
+}
+[data-publikum="souveraen"][data-stil="kids"]{ --tx2:#43352a; --tx3:#5c4a38; --linie:#dcc3a4 }
 
 /* ---------- Zielpublikum: Puls · Signatur · Souverän ----------
    Puls      = kompakt, kräftig, schnell      (jüngeres Publikum)
@@ -92,7 +104,7 @@ p{margin:0 0 1em}
   padding:16px 28px; border-radius:999px; border:1px solid transparent;
   background:var(--ak); color:var(--ak-tx);
   font-weight:600; font-size:15px; letter-spacing:.01em; text-decoration:none;
-  cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s;
+  cursor:pointer; transition:transform .2s, box-shadow .2s;
   min-height:var(--tipp,52px);
 }
 .knopf:hover{ transform:translateY(-2px); box-shadow:0 10px 26px color-mix(in srgb, var(--ak) 34%, transparent) }

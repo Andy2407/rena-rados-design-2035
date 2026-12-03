@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="de" data-stil="feminin" data-stufe="3" data-publikum="signatur">
+<head>
+<script data-schloss="kunde" data-pruef="ff6899a45660bb860c4cb16b68925b5ad517deb95ce2708dc123a0f8007a1316" data-pruef2="ff54ecab" src="../assets/schloss.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Entwurf E — Fächer · Rena Rados Friseure</title>
+<meta name="description" content="Gestaltungsentwurf E für Rena Rados Friseure, München Maxvorstadt. Unverbindlicher Entwurf, nicht die Live-Seite.">
+<link rel="stylesheet" href="../assets/basis.css">
+<style>
+/* ===== Farbwelt E — Papier & Tinte, Akzent Teal =====
+   Fast einfarbig, damit die Kapitelstruktur trägt und nicht die Farbe.
+   Kids bringt seine eigene helle Welt aus basis.css mit. */
+[data-stil="feminin"]{
+  --bg:#f4f3ef; --bg2:#eae8e1; --bg3:#ffffff;
+  --tx:#16181a; --tx2:#4f5459; --tx3:#656a70;
+  --ak:#0f6b61; --ak-tx:#ffffff;
+  --linie:#ddd9d0; --karte:#ffffff;
+  --schatten:0 1px 2px rgba(20,25,25,.05), 0 12px 38px rgba(20,25,25,.08);
+}
+[data-stil="maskulin"]{
+  --bg:#101214; --bg2:#171a1d; --bg3:#1d2125;
+  --tx:#eceef0; --tx2:#a2a8ae; --tx3:#848b92;
+  --ak:#4fbfae; --ak-tx:#101214;
+  --linie:#282c31; --karte:#161a1d;
+  --schatten:0 1px 2px rgba(0,0,0,.5), 0 16px 44px rgba(0,0,0,.55);
+}
+/* =========================================================
+   E — FÄCHER: Beim Laden ist alles zu. Ein Kapitel nach dem
+   anderen klappt auf. Oben bleibt die Steuerung stehen.
+   ========================================================= */
+.e{ width:min(980px,92vw); margin-inline:auto }
+
+/* ---- Steuer-Kopf, bleibt oben stehen ---- */
+.steuer{ position:sticky; top:var(--vl-h,0px); z-index:860;
+  background:var(--bg3); border-bottom:1px solid var(--linie); box-shadow:var(--schatten) }
+.steuer__oben{ width:min(980px,92vw); margin-inline:auto; display:flex; align-items:center;
+  gap:12px; padding:11px 0; flex-wrap:wrap }
+.steuer__marke{ font-family:var(--serif); font-size:clamp(17px,2vw,22px); line-height:1.05;
+  text-decoration:none; color:var(--tx); flex:none }
+.steuer__marke em{ font-style:italic; color:var(--ak) }
+.steuer__marke small{ display:block; font-family:var(--sans); font-size:9.5px; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--tx3); font-weight:700; margin-top:2px }
+.wahl{ display:inline-flex; gap:4px; background:var(--bg2); border:1px solid var(--linie);
+  border-radius:999px; padding:3px }
+.wahl button{ border:0; background:transparent; color:var(--tx2); cursor:pointer;
+  padding:9px 14px; border-radius:999px; font-size:13.5px; font-weight:600;
+  white-space:nowrap; min-height:var(--tipp,44px) }
+.wahl button[aria-pressed="true"]{ background:var(--ak); color:var(--ak-tx) }
+.wahl--ansicht button[aria-pressed="true"]{ background:var(--tx); color:var(--bg) }
+.steuer__tat{ margin-left:auto; display:flex; gap:8px; flex:none }
+.steuer__tat .knopf{ padding:11px 20px; font-size:14px }
+
+/* ---- zweite Zeile: wo bin ich gerade ---- */
+.steuer__unten{ border-top:1px solid var(--linie); background:var(--bg2) }
+.steuer__in2{ width:min(980px,92vw); margin-inline:auto; display:flex; align-items:center;
+  gap:12px; padding:8px 0; font-size:13px }
+.steuer__wo{ color:var(--tx2); display:flex; align-items:center; gap:9px; min-width:0 }
+.steuer__wo b{ color:var(--ak); white-space:nowrap }
+.steuer__wo span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.punkte{ display:flex; gap:5px; margin-left:auto; flex:none }
+.punkte i{ width:8px; height:8px; border-radius:50%; background:var(--linie); display:block }
+.punkte i[data-auf]{ background:var(--ak); transform:scale(1.3) }
+.hoch{ border:1px solid var(--linie); background:transparent; color:var(--tx2); cursor:pointer;
+  border-radius:999px; padding:7px 13px; font-size:12.5px; font-weight:600; white-space:nowrap;
+  min-height:var(--tipp,40px) }
+.hoch:hover{ border-color:var(--ak); color:var(--ak) }
+@media(max-width:700px){
+  .steuer__marke small{ display:none }
+  .steuer__tat{ width:100%; margin:0 }
+  .steuer__tat .knopf{ flex:1 }
+  .punkte{ display:none }
+}
+
+/* ---- Begrüßung ---- */
+.gruss{ padding:clamp(26px,4vw,52px) 0 clamp(18px,3vw,30px) }
+.gruss h1{ font-size:clamp(28px,5vw,54px); letter-spacing:-.03em; margin:0 0 14px; max-width:19ch }
+.gruss h1 em{ font-style:italic; color:var(--ak) }
+.gruss p{ color:var(--tx2); max-width:56ch; font-size:clamp(15px,1.6vw,18px); margin:0 }
+.gruss__status{ display:inline-flex; align-items:center; gap:9px; margin-top:16px;
+  border:1px solid var(--linie); border-radius:999px; padding:8px 16px; font-size:13.5px; color:var(--tx2) }
+
+/* ---- Die Fächer ---- */
+.faecher{ border-top:1px solid var(--linie); margin-bottom:clamp(40px,6vw,80px) }
+.fach{ border-bottom:1px solid var(--linie) }
+.fach__kopf{ display:flex; align-items:center; gap:clamp(12px,2vw,20px); width:100%;
+  padding:clamp(17px,2.2vw,24px) 4px; background:transparent; border:0; cursor:pointer;
+  text-align:left; color:inherit; transition:padding-left .25s, background .25s;
+  min-height:var(--tipp,56px) }
+.fach__kopf:hover{ padding-left:14px; background:var(--bg2) }
+.fach__nr{ font-size:12px; font-weight:800; color:var(--ak); letter-spacing:.1em; flex:none; min-width:24px }
+.fach__t{ font-family:var(--serif); font-size:clamp(19px,2.4vw,27px); line-height:1.15; flex:none }
+.fach__hinweis{ font-size:13.5px; color:var(--tx3); margin-left:auto; text-align:right;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.fach__zeichen{ flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--linie);
+  display:grid; place-items:center; font-size:19px; color:var(--ak); transition:transform .3s, background .25s }
+.fach__kopf[aria-expanded="true"] .fach__zeichen{ transform:rotate(45deg); background:var(--ak); color:var(--ak-tx); border-color:var(--ak) }
+.fach__kopf[aria-expanded="true"] .fach__t{ color:var(--ak) }
+.fach__inhalt{ display:none; padding:4px 4px clamp(28px,4vw,44px) }
+.fach__kopf[aria-expanded="true"] + .fach__inhalt{ display:block; animation:auf .32s ease }
+@keyframes auf{ from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none} }
+@media(max-width:620px){ .fach__hinweis{ display:none } }
+
+/* ---- Inhalte in den Fächern ---- */
+.zeileE{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; width:100%;
+  padding:13px 2px; border:0; border-bottom:1px solid var(--linie); background:transparent;
+  cursor:pointer; text-align:left; color:inherit }
+.zeileE:hover{ color:var(--ak) }
+.zeileE__n{ font-size:15.5px }
+.zeileE__n small{ display:block; color:var(--tx3); font-size:12.5px; margin-top:2px }
+.zeileE__p{ font-weight:700; color:var(--ak); white-space:nowrap; font-size:15px }
+.kacheln{ display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)) }
+.kachelE{ background:var(--bg2); border:1px solid var(--linie); border-radius:var(--r); padding:18px 20px }
+.kachelE b{ display:block; font-family:var(--serif); font-size:18px; margin-bottom:6px }
+.kachelE p{ margin:0; font-size:14px; color:var(--tx2) }
+.kachelE .rolle{ color:var(--ak); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:700; margin:0 0 6px; font-family:var(--sans) }
+.kachelE img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; margin-bottom:11px }
+.galE{ display:grid; gap:9px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)) }
+.galE button{ border:0; padding:0; background:none; cursor:pointer; border-radius:10px;
+  overflow:hidden; aspect-ratio:1 }
+.galE img{ width:100%; height:100%; object-fit:cover; transition:transform .35s }
+.galE button:hover img{ transform:scale(1.07) }
+.offen{ border:2px dashed var(--ak); border-radius:var(--r); padding:22px 24px;
+  background:color-mix(in srgb, var(--ak) 7%, transparent) }
+.offen b{ display:block; font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ak) }
+.offen p{ margin:0 0 10px; font-size:15px; color:var(--tx2) }
+.tatE{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px }
+.zeitenE{ font-size:15px; border-collapse:collapse }
+.zeitenE td{ padding:6px 22px 6px 0 }
+.zeitenE td:first-child{ color:var(--tx3); width:42px }
+.zeitenE tr[data-heute] td{ color:var(--ak); font-weight:700 }
+</style>
+</head>
+<body>
+<a href="#faecher" class="nurlesen">Zu den Kapiteln springen</a>
+
+<header class="steuer" id="top">
+  <div class="steuer__oben">
+    <a class="steuer__marke" href="#top">Rena <em>Rados</em><small>München · Maxvorstadt</small></a>
+    <div class="wahl" role="group" aria-label="Für wen">
+      <button type="button" data-schalt="stil" data-wert="feminin"  aria-pressed="false">Damen</button>
+      <button type="button" data-schalt="stil" data-wert="maskulin" aria-pressed="false">Herren</button>
+      <button type="button" data-schalt="stil" data-wert="kids"     aria-pressed="false">Kids</button>
+    </div>
+    <div class="wahl wahl--ansicht" role="group" aria-label="Ansicht">
+      <button type="button" data-schalt="publikum" data-wert="puls"      aria-pressed="false">Puls</button>
+      <button type="button" data-schalt="publikum" data-wert="signatur"  aria-pressed="false">Signatur</button>
+      <button type="button" data-schalt="publikum" data-wert="souveraen" aria-pressed="false">Souverän</button>
+    </div>
+    <div class="steuer__tat">
+      <a class="knopf knopf--klar" href="tel:+49891296294">Anrufen</a>
+      <button class="knopf" data-termin>Termin</button>
+    </div>
+  </div>
+  <div class="steuer__unten">
+    <div class="steuer__in2">
+      <span class="steuer__wo"><b id="eWoNr">01</b><span id="eWo">Termin anfragen</span></span>
+      <span class="punkte" id="ePunkte" aria-hidden="true"></span>
+      <button class="hoch" id="eHoch">Alles zuklappen</button>
+    </div>
+  </div>
+</header>
+
+<main class="e">
+  <section class="gruss">
+    <h1 data-stiltext
+        data-feminin="Alles da. <em>Nichts im Weg.</em>"
+        data-maskulin="Alles da. <em>Nichts im Weg.</em>"
+        data-kids="Für die Kleinen. <em>Ohne Theater.</em>">Alles da. <em>Nichts im Weg.</em></h1>
+    <p data-stiltext
+       data-feminin="Tippen Sie auf ein Kapitel, dann klappt es auf. Oben stellen Sie ein, für wen die Seite gerade gedacht ist und wie groß Sie alles sehen möchten."
+       data-maskulin="Tippen Sie auf ein Kapitel, dann klappt es auf. Oben stellen Sie ein, für wen die Seite gerade gedacht ist und wie groß Sie alles sehen möchten."
+       data-kids="Erster Haarschnitt oder schon Routine — hier steht, was Eltern vorher wissen wollen. Tippen Sie auf ein Kapitel, dann klappt es auf.">—</p>
+    <p class="gruss__status" id="eStatus"></p>
+  </section>
+
+  <div class="faecher" id="faecher"></div>
+</main>
+
+<div id="eFuss"></div>
+
+<script src="../assets/salon-data.js"></script>
+<script src="../assets/basis.js"></script>
+<script>
+(function(){
+var S = window.SALON, B = window.Basis;
+B.start("E — Fächer");
+
+/* ---- Welche Leistungsgruppen gehören zu welcher Welt ---- */
+var WELT = {
+  feminin:  { gruppen:["schnitt","farbe","kreativ","pflege","kopfhaut","beauty"], bild:"5c4e01abcb" },
+  maskulin: { gruppen:["herren","pflege","kopfhaut"],                             bild:"793c0fde27" },
+  kids:     { gruppen:[],                                                          bild:"8a328e08cd" }
+};
+function welt(){ return WELT[B.zustand().stil] || WELT.feminin; }
+
+/* ---- Die Kapitel ---- */
+var KAPITEL = [
+  { id:"termin", t:"Termin anfragen", ab:1, hinweis:function(){ var o=B.offenJetzt(); return o.text; }, bau:function(){
+      return '<p style="color:var(--tx2); max-width:56ch; margin-bottom:18px">Am schnellsten geht es telefonisch oder über WhatsApp. Über das Formular sammeln Sie Ihre Wünsche und schicken alles in einem Stück — gebucht wird nichts automatisch, die Bestätigung kommt persönlich zurück.</p>'
+        + '<div class="tatE" style="margin-top:0">'
+        + '<a class="knopf" href="tel:'+S.telefon_e164+'">'+S.telefon+'</a>'
+        + '<a class="knopf knopf--klar" href="'+B.watLink("Guten Tag, ich hätte gerne einen Termin.")+'" target="_blank" rel="noopener">WhatsApp</a>'
+        + '<button class="knopf knopf--klar" data-termin>Formular ausfüllen</button></div>'
+        + '<p class="zart" style="font-size:13.5px; margin:16px 0 0">Absagen bis 24 Stunden vorher kostenlos. Danach werden 50 Prozent berechnet.</p>';
+    }},
+  { id:"leistungen", t:"Leistungen und Preise", ab:1,
+    hinweis:function(){ var g=welt().gruppen; if(!g.length) return "noch zu klären";
+      var n=0; g.forEach(function(x){ n += B.leistungenVon(x).length; }); return n + " Leistungen"; },
+    bau:function(){
+      var w = welt();
+      if(!w.gruppen.length){
+        return '<div class="offen"><b>Kinderschnitte — das müssen wir noch klären</b>'
+          + '<p>In Renas aktueller Preisliste steht kein Kinderangebot. Deshalb erfinden wir hier keinen Preis. '
+          + 'Sobald feststeht, ob und zu welchem Preis Kinder geschnitten werden, steht es an dieser Stelle.</p>'
+          + '<p style="margin:0"><b style="color:var(--tx)">Offene Fragen:</b> Ab welchem Alter? Was kostet es? Wie lange dauert der Termin? Gibt es einen festen Platz oder einen Sitzaufsatz?</p></div>'
+          + '<div class="tatE"><a class="knopf" href="tel:'+S.telefon_e164+'">Einfach anrufen und fragen</a></div>';
+      }
+      return '<p style="color:var(--tx2); font-size:15px; margin-bottom:16px"><b>M</b> mittellang · <b>L</b> lang · <b>XL</b> sehr lang oder dicht. Welche Größe gilt, wird in der Beratung festgelegt. Alle Preise inklusive 19 % Mehrwertsteuer.</p>'
+        + w.gruppen.map(function(gid){
+            var g = B.gruppe(gid);
+            return '<p style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--tx3); font-weight:800; margin:22px 0 4px">'+B.esc(g.titel)+'</p>'
+              + B.leistungenVon(gid).map(function(l){
+                  return '<button class="zeileE" data-leistung="'+l.nr+'">'
+                    + '<span class="zeileE__n">'+B.esc(l.n)+'<small>'+l.d+' Minuten</small></span>'
+                    + '<span class="zeileE__p">'+B.preisText(l)+'</span></button>';
+                }).join("");
+          }).join("");
+    }},
+  { id:"beratung", t:"Beratung vorab", ab:3, hinweis:function(){ return "2 Rechner, ohne Hochladen"; }, bau:function(){
+      return '<p style="color:var(--tx2); max-width:58ch; margin-bottom:18px">Beide Rechner laufen vollständig in Ihrem Gerät. Kein Foto wird hochgeladen, nichts gespeichert, nichts weitergegeben. Das Ergebnis ist eine Vorbereitung für das Gespräch im Salon — keine Diagnose.</p>'
+        + '<div class="kacheln">'
+        + '<div class="kachelE"><p class="rolle">Pflege</p><b>Haar-Check</b><p>Drei Fragen zu Haar, Kopfhaut und Vorgeschichte. Liefert Pflegelinie, passende Behandlung, Aufpreis und Zeit.</p>'
+        + '<div class="tatE"><button class="knopf" data-haarcheck>Starten</button></div></div>'
+        + '<div class="kachelE"><p class="rolle">Farbe</p><b>Farbweg</b><p>Von welcher Stufe auf welche? Zeigt, welche Technik realistisch ist — und sagt ehrlich, wenn es nicht in einem Termin geht.</p>'
+        + '<div class="tatE"><button class="knopf" data-farbweg>Rechnen</button></div></div></div>';
+    }},
+  { id:"team", t:"Wer schneidet", ab:1, hinweis:function(){ return S.team.leute.length + " Personen"; }, bau:function(){
+      var st = B.zustand().stil;
+      var leute = S.team.leute.filter(function(p){ return st === "kids" || p.stil === "beide" || p.stil === st; });
+      if(!leute.length) leute = S.team.leute;
+      return '<p style="color:var(--tx2); margin-bottom:18px">Farbe, Blond und Strähnen führen ausschließlich Meisterinnen aus. Wunsch-Stylist:in bitte bei der Terminanfrage angeben.</p>'
+        + '<div class="kacheln">'
+        + leute.map(function(p){
+            return '<div class="kachelE"><img src="'+B.bild(p.bild)+'" alt="'+B.esc(p.name)+'" loading="lazy">'
+              + '<p class="rolle">'+B.esc(p.rolle)+'</p><b>'+B.esc(p.name)+'</b><p>'+B.esc(p.koennen)+'</p></div>';
+          }).join("")
+        + '</div><p style="margin-top:16px"><span class="pruefchip">Besetzung mit Rena bestätigen</span></p>';
+    }},
+  { id:"arbeiten", t:"Arbeiten aus dem Salon", ab:1, hinweis:function(){ return S.galerie.length + " Bilder"; }, bau:function(){
+      return '<div class="galE">'
+        + S.galerie.map(function(x){
+            return '<button data-gross="'+x.b+'" data-text="'+B.esc(x.t)+'" aria-label="'+B.esc(x.t)+'">'
+              + '<img src="'+B.bild(x.b)+'" alt="'+B.esc(x.t)+'" loading="lazy"></button>';
+          }).join("")
+        + '</div><p class="zart" style="font-size:13px; margin-top:12px">Beispielbilder — vor dem Livegang kommen Renas eigene Fotos an diese Stelle.</p>';
+    }},
+  { id:"pflege", t:"Pflege für zu Hause", ab:2, hinweis:function(){ return S.produkte.length + " Linien"; }, bau:function(){
+      return '<p style="color:var(--tx2); margin-bottom:18px">Gearbeitet wird ausschließlich mit <b>La Biosthétique</b>. Was im Salon verwendet wird, gibt es auch zum Mitnehmen. Welche Linie passt, wird im Termin am echten Haar festgelegt.</p>'
+        + '<div class="kacheln">'
+        + S.produkte.map(function(p){
+            return '<div class="kachelE"><p class="rolle">'+B.esc(p.fuer)+'</p><b>'+B.esc(p.linie)+'</b><p>'+B.esc(p.was)+'</p></div>';
+          }).join("")
+        + '</div><p style="margin-top:16px; font-size:15px">Geschenkgutscheine ab '+B.eur(S.gutschein_ab)+', drei Jahre gültig.</p>';
+    }},
+  { id:"kommen", t:"Hierher kommen", ab:1, hinweis:function(){ return S.stadtteil; }, bau:function(){
+      var heute = (new Date().getDay()+6)%7;
+      return '<div class="kacheln" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'
+        + '<div><p style="font-family:var(--serif); font-size:20px; margin-bottom:6px">'+S.strasse+'</p>'
+        + '<p style="color:var(--tx2); margin-bottom:14px">'+S.zusatz+'<br>'+S.plz+' '+S.ort+'</p>'
+        + '<p style="font-size:14.5px; color:var(--tx2); margin:0">'+S.anfahrt.ubahn+'<br>'+S.anfahrt.tram+'<br>'+S.anfahrt.parken+'<br>'+S.anfahrt.barrierefrei+'</p></div>'
+        + '<div><table class="zeitenE">'
+        + S.oeffnung.tage.map(function(d,i){ return '<tr'+(i===heute?' data-heute':'')+'><td>'+d.kurz+'</td><td>'+d.text+'</td></tr>'; }).join("")
+        + '</table><p style="margin-top:12px"><span class="pruefchip">Zeiten bestätigen</span></p></div></div>'
+        + '<div id="eKarte" style="margin-top:20px"></div>';
+    }},
+  { id:"job", t:"Arbeiten bei uns", ab:2, hinweis:function(){ return S.karriere.length + " Stellen"; }, bau:function(){
+      return '<p style="margin-bottom:16px"><span class="pruefchip">Offene Stellen mit Rena abstimmen</span></p>'
+        + '<div class="kacheln">'
+        + S.karriere.map(function(k){
+            var t = "Guten Tag, ich interessiere mich für die Stelle: " + k.titel + ".";
+            return '<div class="kachelE"><p class="rolle">'+B.esc(k.art)+'</p><b>'+B.esc(k.titel)+'</b>'
+              + '<p style="margin-bottom:14px">'+B.esc(k.text)+'</p>'
+              + '<a class="knopf" href="'+B.watLink(t)+'" target="_blank" rel="noopener">Kurz bewerben</a></div>';
+          }).join("")
+        + '</div>';
+    }}
+];
+
+var behaelter = document.getElementById("faecher");
+var offen = "termin";   /* Beim Laden ist genau ein Fach offen, damit das Prinzip verstanden wird */
+
+function zeichnen(){
+  var stufe = +B.zustand().stufe;
+  var sichtbar = KAPITEL.filter(function(k){ return k.ab <= stufe; });
+  /* Nur zurueckfallen, wenn ein GESETZTES Fach wegfaellt — nicht wenn bewusst alles zu ist */
+  if(offen && !sichtbar.some(function(k){ return k.id === offen; })) offen = sichtbar[0].id;
+
+  behaelter.innerHTML = sichtbar.map(function(k, i){
+    var auf = (k.id === offen);
+    return '<section class="fach">'
+      + '<button class="fach__kopf" aria-expanded="'+auf+'" aria-controls="inh-'+k.id+'" data-fach="'+k.id+'">'
+      +   '<span class="fach__nr">'+("0"+(i+1)).slice(-2)+'</span>'
+      +   '<span class="fach__t">'+B.esc(k.t)+'</span>'
+      +   '<span class="fach__hinweis">'+B.esc(k.hinweis())+'</span>'
+      +   '<span class="fach__zeichen" aria-hidden="true">+</span>'
+      + '</button>'
+      + '<div class="fach__inhalt" id="inh-'+k.id+'" role="region">'+(auf ? k.bau() : '')+'</div>'
+      + '</section>';
+  }).join("");
+
+  document.getElementById("ePunkte").innerHTML = sichtbar.map(function(k){
+    return '<i'+(k.id === offen ? ' data-auf' : '')+'></i>'; }).join("");
+  var nr = sichtbar.findIndex(function(k){ return k.id === offen; });
+  document.getElementById("eWoNr").textContent = nr >= 0 ? ("0"+(nr+1)).slice(-2) : "—";
+  document.getElementById("eWo").textContent = nr >= 0 ? sichtbar[nr].t : "Alles zugeklappt";
+  if(document.getElementById("eKarte")) B.karte(document.getElementById("eKarte"));
+}
+
+behaelter.addEventListener("click", function(e){
+  var b = e.target.closest("[data-fach]"); if(!b) return;
+  var id = b.getAttribute("data-fach");
+  offen = (offen === id) ? null : id;     /* nur eines offen, erneutes Tippen schließt */
+  zeichnen();
+  if(offen){
+    var kopf = behaelter.querySelector('[data-fach="'+offen+'"]');
+    var hoehe = document.querySelector(".steuer").offsetHeight + (document.querySelector(".vl") ? document.querySelector(".vl").offsetHeight : 0);
+    var y = kopf.getBoundingClientRect().top + window.scrollY - hoehe - 8;
+    window.scrollTo({ top:y, behavior: B.zustand().publikum === "souveraen" ? "auto" : "smooth" });
+  }
+});
+
+document.getElementById("eHoch").onclick = function(){
+  offen = null; zeichnen();
+  window.scrollTo({ top:0, behavior: B.zustand().publikum === "souveraen" ? "auto" : "smooth" });
+};
+
+document.querySelector(".steuer__oben").addEventListener("click", function(e){
+  var b = e.target.closest("[data-schalt]"); if(!b) return;
+  B.setzen(b.getAttribute("data-schalt"), b.getAttribute("data-wert"));
+});
+
+function status(){
+  var o = B.offenJetzt();
+  document.getElementById("eStatus").innerHTML =
+    '<span class="punkt'+(o.offen?"":" punkt--zu")+'"></span>'+o.text;
+}
+window.addEventListener("stilwechsel", function(){ status(); zeichnen(); });
+
+document.getElementById("eFuss").innerHTML = B.fuss();
+status(); zeichnen();
+})();
+</script>
+</body>
+</html>
