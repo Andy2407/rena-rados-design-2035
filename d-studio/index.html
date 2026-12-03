@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="de" data-stil="feminin" data-stufe="3" data-publikum="signatur">
+<head>
+<script data-schloss="kunde" data-pruef="ff6899a45660bb860c4cb16b68925b5ad517deb95ce2708dc123a0f8007a1316" data-pruef2="ff54ecab" src="../assets/schloss.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Entwurf D — Studio D · Rena Rados Friseure</title>
+<meta name="description" content="Gestaltungsentwurf D für Rena Rados Friseure, München Maxvorstadt. Unverbindlicher Entwurf, nicht die Live-Seite.">
+<link rel="stylesheet" href="../assets/basis.css">
+<style>
+/* =========================================================
+   D — STUDIO D: Die Farbe wechselt mit dem Zielpublikum.
+   Puls = laut und neon · Signatur = Pflaume und Champagner
+   Souverän = Tannengrün auf Creme, groß und ruhig
+   ========================================================= */
+
+/* ---- Puls: jüngeres Publikum, Neon auf Nacht ---- */
+[data-publikum="puls"][data-stil="feminin"]{
+  --bg:#0c0a11; --bg2:#15111d; --bg3:#1c1726;
+  --tx:#f8f4ff; --tx2:#b8aecb; --tx3:#8b82a0;
+  --ak:#ff3d81; --ak2:#c6ff4f; --ak-tx:#0c0a11;
+  --linie:#2b2338; --karte:#15111d;
+}
+[data-publikum="puls"][data-stil="maskulin"]{
+  --bg:#070c09; --bg2:#0f1612; --bg3:#141d18;
+  --tx:#eafff3; --tx2:#9ec0ae; --tx3:#6d8d7c;
+  --ak:#00e5a0; --ak2:#ffe14f; --ak-tx:#070c09;
+  --linie:#1d2a23; --karte:#0f1612;
+}
+/* ---- Signatur: mittleres Publikum, Pflaume und Champagner ---- */
+[data-publikum="signatur"][data-stil="feminin"]{
+  --bg:#faf6f8; --bg2:#f1e7ec; --bg3:#fffdfe;
+  --tx:#241a20; --tx2:#5d4c56; --tx3:#8b7a84;
+  --ak:#6d2b4f; --ak2:#c9a227; --ak-tx:#fffdfe;
+  --linie:#e4d6dd; --karte:#fffdfe;
+}
+[data-publikum="signatur"][data-stil="maskulin"]{
+  --bg:#15121a; --bg2:#1d1923; --bg3:#241f2b;
+  --tx:#f0eaf2; --tx2:#b4a9ba; --tx3:#847a8c;
+  --ak:#d9b26a; --ak2:#9c6f9b; --ak-tx:#15121a;
+  --linie:#2e2838; --karte:#1b1722;
+}
+/* ---- Souverän: älteres Publikum, Tannengrün auf Creme ---- */
+[data-publikum="souveraen"][data-stil="feminin"]{
+  --bg:#f8f6ef; --bg2:#edeae0; --bg3:#ffffff;
+  --tx:#121a15; --tx2:#36453c; --tx3:#54665b;
+  --ak:#1f4034; --ak2:#9a6b1f; --ak-tx:#ffffff;
+  --linie:#cfcbbb; --karte:#ffffff;
+}
+[data-publikum="souveraen"][data-stil="maskulin"]{
+  --bg:#0e1411; --bg2:#161e19; --bg3:#1c2620;
+  --tx:#f1f5f1; --tx2:#cdd6cf; --tx3:#a3b0a7;
+  --ak:#8fcca7; --ak2:#e3c07a; --ak-tx:#0e1411;
+  --linie:#2b3730; --karte:#141c17;
+}
+
+body{ background:var(--bg) }
+.d{ width:min(1240px,92vw); margin-inline:auto }
+
+/* ---- Modus-Leiste: die Schalter sind hier Teil der Seite ---- */
+.labor{ position:sticky; top:calc(var(--kopf-h,0px)); z-index:840;
+  background:var(--bg2); border-bottom:1px solid var(--linie) }
+.labor__in{ width:min(1240px,92vw); margin-inline:auto; display:flex; align-items:center;
+  gap:12px; padding:10px 0; flex-wrap:wrap }
+.labor__t{ font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:800;
+  color:var(--tx3); margin-right:4px; flex:none }
+.pillen{ display:inline-flex; gap:5px; background:var(--bg3); border:1px solid var(--linie);
+  border-radius:999px; padding:3px }
+.pillen button{ border:0; background:transparent; color:var(--tx2); cursor:pointer;
+  padding:9px 15px; border-radius:999px; font-size:13.5px; font-weight:600; white-space:nowrap;
+  min-height:var(--tipp,44px) }
+.pillen button[aria-pressed="true"]{ background:var(--ak); color:var(--ak-tx) }
+.pillen button:nth-child(2)[aria-pressed="true"]{ background:var(--ak2); color:var(--ak-tx) }
+.labor__was{ font-size:12.5px; color:var(--tx3); margin-left:auto }
+@media(max-width:780px){ .labor__was{ width:100%; margin:0 } }
+
+/* ---- Laufband nur bei Puls ---- */
+.band{ display:none; overflow:hidden; border-block:1px solid var(--ak);
+  background:var(--ak); color:var(--ak-tx); padding:8px 0 }
+[data-publikum="puls"] .band{ display:block }
+.band__zug{ display:inline-flex; gap:34px; white-space:nowrap; animation:ziehen 22s linear infinite;
+  font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase }
+@keyframes ziehen{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ---- Kopfbereich ---- */
+.held{ padding:clamp(44px,7vw,96px) 0 clamp(36px,5vw,70px) }
+.held h1{ font-size:clamp(42px,9vw,118px); line-height:.94; letter-spacing:-.045em; margin:0 0 22px;
+  text-transform:uppercase; font-family:var(--sans); font-weight:800 }
+[data-publikum="signatur"] .held h1,
+[data-publikum="souveraen"] .held h1{ font-family:var(--serif); font-weight:700;
+  text-transform:none; letter-spacing:-.03em; font-size:clamp(38px,7.4vw,96px) }
+.held h1 em{ font-style:normal; color:var(--ak) }
+.held h1 i{ font-style:normal; color:var(--ak2) }
+.held__sub{ font-size:clamp(16px,2vw,21px); color:var(--tx2); max-width:52ch; margin:0 0 28px }
+.held__tat{ display:flex; gap:11px; flex-wrap:wrap; margin-bottom:34px }
+.held__bild{ border-radius:var(--r-gross); overflow:hidden; aspect-ratio:21/9; border:1px solid var(--linie) }
+.held__bild img{ width:100%; height:100%; object-fit:cover }
+[data-publikum="puls"] .held__bild{ filter:saturate(1.25) contrast(1.08) }
+
+/* ---- Farbblöcke ---- */
+.block{ padding:clamp(48px,7vw,104px) 0; border-top:1px solid var(--linie) }
+.block--voll{ background:var(--bg2) }
+.block--knall{ background:var(--ak); color:var(--ak-tx) }
+.block--knall .zart,.block--knall .block__ue{ color:inherit; opacity:.78 }
+.block__ue{ font-size:11px; letter-spacing:.26em; text-transform:uppercase; font-weight:800;
+  color:var(--ak); margin:0 0 14px }
+.block--knall .block__ue{ color:var(--ak-tx) }
+.block h2{ font-size:clamp(28px,4.4vw,52px); letter-spacing:-.025em; margin:0 0 18px; max-width:20ch }
+.block h2 em{ font-style:italic; color:var(--ak) }
+.block--knall h2 em{ color:inherit; text-decoration:underline; text-underline-offset:6px }
+.block p.lead{ font-size:17px; color:var(--tx2); max-width:58ch }
+.block--knall p.lead{ color:inherit; opacity:.86 }
+
+/* ---- Leistungen als Farbreihen ---- */
+.reihen{ margin-top:30px; border-top:1px solid var(--linie) }
+.reihe2{ display:grid; grid-template-columns:auto 1fr auto; gap:10px 20px; align-items:center;
+  width:100%; padding:18px 6px; border:0; border-bottom:1px solid var(--linie);
+  background:transparent; text-align:left; cursor:pointer; color:inherit;
+  transition:background .2s, padding-left .2s }
+.reihe2:hover{ background:var(--bg3); padding-left:16px }
+.reihe2__nr{ font-size:11px; font-weight:800; color:var(--ak); letter-spacing:.1em; min-width:26px }
+.reihe2__n{ font-family:var(--serif); font-size:clamp(17px,2vw,23px) }
+[data-publikum="puls"] .reihe2__n{ font-family:var(--sans); font-weight:700; letter-spacing:-.02em }
+.reihe2__p{ font-weight:700; color:var(--ak); white-space:nowrap; font-size:clamp(15px,1.6vw,18px) }
+.reihe2__t{ grid-column:2/-1; font-size:13.5px; color:var(--tx3); margin-top:-4px }
+
+/* ---- Gitter ---- */
+.gitter3{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:28px }
+.feldkarte{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--r-gross); padding:24px 25px }
+.feldkarte b{ display:block; font-family:var(--serif); font-size:21px; margin-bottom:8px }
+.feldkarte p{ margin:0; font-size:14.5px; color:var(--tx2) }
+.feldkarte .zahl{ font-size:34px; font-weight:800; color:var(--ak); line-height:1; margin-bottom:10px }
+
+/* ---- Team ---- */
+.koepfe2{ display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); margin-top:28px }
+.koepfe2 figure{ margin:0 }
+.koepfe2 img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:var(--r-gross);
+  margin-bottom:12px; border:2px solid var(--ak) }
+[data-publikum="puls"] .koepfe2 img{ filter:saturate(1.2) }
+.koepfe2 b{ display:block; font-family:var(--serif); font-size:19px }
+.koepfe2 span{ font-size:12.5px; color:var(--ak); font-weight:700; letter-spacing:.08em; text-transform:uppercase }
+.koepfe2 p{ margin:5px 0 0; font-size:13.5px; color:var(--tx3) }
+
+/* ---- Galerie ---- */
+.gal{ display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-top:28px }
+.gal button{ border:0; padding:0; background:none; cursor:pointer; border-radius:var(--r); overflow:hidden; aspect-ratio:3/4 }
+.gal img{ width:100%; height:100%; object-fit:cover; transition:transform .4s }
+.gal button:hover img{ transform:scale(1.06) }
+
+.zweier{ display:grid; gap:34px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); margin-top:28px }
+</style>
+</head>
+<body>
+<a href="#leistungen" class="nurlesen">Zum Inhalt springen</a>
+<div id="dNav"></div>
+
+<div class="labor">
+  <div class="labor__in">
+    <span class="labor__t">Ihre Ansicht</span>
+    <div class="pillen" role="group" aria-label="Stil">
+      <button type="button" data-schalt="stil" data-wert="feminin" aria-pressed="false">Feminin</button>
+      <button type="button" data-schalt="stil" data-wert="maskulin" aria-pressed="false">Maskulin</button>
+    </div>
+    <div class="pillen" role="group" aria-label="Darstellung">
+      <button type="button" data-schalt="publikum" data-wert="puls" aria-pressed="false">Puls</button>
+      <button type="button" data-schalt="publikum" data-wert="signatur" aria-pressed="false">Signatur</button>
+      <button type="button" data-schalt="publikum" data-wert="souveraen" aria-pressed="false">Souverän</button>
+    </div>
+    <span class="labor__was" id="dWas"></span>
+  </div>
+</div>
+
+<div class="band" aria-hidden="true">
+  <div class="band__zug" id="dBand"></div>
+</div>
+
+<main id="top">
+
+  <section class="held">
+    <div class="d">
+      <h1 data-stiltext
+          data-feminin="Dein Haar.<br><em>Deine</em> <i>Regeln.</i>"
+          data-maskulin="Dein Schnitt.<br><em>Deine</em> <i>Kante.</i>">Dein Haar.<br><em>Deine</em> <i>Regeln.</i></h1>
+      <p class="held__sub" data-stiltext
+         data-feminin="Meisterbetrieb in der Maxvorstadt. Du stellst oben ein, wie die Seite aussehen soll — laut, ausgewogen oder ruhig und groß. Der Salon bleibt derselbe."
+         data-maskulin="Meisterbetrieb in der Maxvorstadt. Stell oben ein, wie die Seite aussehen soll. Schnitt, Kontur, Bart — der Rest bleibt gleich gut.">—</p>
+      <div class="held__tat">
+        <button class="knopf" data-termin>Termin anfragen</button>
+        <a class="knopf knopf--klar" href="tel:+49891296294">089 1296294</a>
+        <button class="knopf knopf--klar" data-haarcheck data-ab="3">Haar-Check</button>
+        <button class="knopf knopf--klar" data-farbweg data-ab="3">Farbe planen</button>
+      </div>
+      <div class="held__bild">
+        <img data-stilbild data-stilbild-feminin="5c4e01abcb" data-stilbild-maskulin="793c0fde27" src="" alt="Beispielbild aus einem Salon">
+      </div>
+    </div>
+  </section>
+
+  <section class="block block--voll" id="leistungen">
+    <div class="d">
+      <p class="block__ue">Leistungen und Preise</p>
+      <h2>Alles offen. <em>Keine Überraschung.</em></h2>
+      <p class="lead"><b>M</b> mittellang · <b>L</b> lang · <b>XL</b> sehr lang oder dicht. Welche Größe gilt, wird in der Beratung festgelegt. Alle Preise inklusive 19 % Mehrwertsteuer.</p>
+      <div class="reihen" id="dListe"></div>
+    </div>
+  </section>
+
+  <section class="block block--knall" id="beratung" data-ab="3">
+    <div class="d">
+      <p class="block__ue">Beratung vorab</p>
+      <h2>Bevor du auf dem <em>Stuhl sitzt.</em></h2>
+      <p class="lead">Zwei Rechner, die vollständig in deinem Handy laufen. Kein Foto wird hochgeladen, nichts gespeichert, nichts weitergegeben. Das Ergebnis ist eine Vorbereitung fürs Gespräch — keine Diagnose.</p>
+      <div class="held__tat" style="margin:26px 0 0">
+        <button class="knopf knopf--klar" data-haarcheck style="border-color:currentColor; color:inherit">Haar-Check starten</button>
+        <button class="knopf knopf--klar" data-farbweg style="border-color:currentColor; color:inherit">Farbweg rechnen</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="team">
+    <div class="d">
+      <p class="block__ue">Das Team</p>
+      <h2>Vier Hände, <em>eine Handschrift.</em></h2>
+      <p class="lead">Farbe, Blond und Strähnen führen ausschließlich Meisterinnen aus.</p>
+      <div class="koepfe2" id="dTeam"></div>
+      <p style="margin-top:20px"><span class="pruefchip">Besetzung mit Rena bestätigen</span></p>
+    </div>
+  </section>
+
+  <section class="block block--voll" id="galerie">
+    <div class="d">
+      <p class="block__ue">Arbeiten</p>
+      <h2>Was hier <em>entsteht.</em></h2>
+      <p class="lead">Beispielbilder für den Entwurf. Vor dem Livegang kommen Renas eigene Fotos an diese Stelle.</p>
+      <div class="gal" id="dGal"></div>
+    </div>
+  </section>
+
+  <section class="block" id="produkte" data-ab="2">
+    <div class="d">
+      <p class="block__ue">Pflege für zu Hause</p>
+      <h2>La Biosthétique — <em>eine Marke, ein System.</em></h2>
+      <p class="lead">Was im Salon verwendet wird, gibt es auch zum Mitnehmen. Welche Linie passt, wird im Termin am echten Haar festgelegt.</p>
+      <div class="gitter3" id="dProd"></div>
+      <p class="lead" style="margin-top:22px">Geschenkgutscheine ab 25 €, drei Jahre gültig.</p>
+    </div>
+  </section>
+
+  <section class="block block--voll" id="karriere" data-ab="2">
+    <div class="d">
+      <p class="block__ue">Arbeiten im Salon</p>
+      <h2>Wir suchen <em>Handwerk.</em></h2>
+      <p style="margin:16px 0 0"><span class="pruefchip">Offene Stellen mit Rena abstimmen</span></p>
+      <div class="gitter3" id="dKarriere"></div>
+    </div>
+  </section>
+
+  <section class="block" id="kontakt">
+    <div class="d">
+      <p class="block__ue">Herkommen</p>
+      <h2>Erzgießereistraße 51, <em>Maxvorstadt.</em></h2>
+      <div class="zweier">
+        <div>
+          <div id="dKarte"></div>
+        </div>
+        <div>
+          <div class="gitter3" style="grid-template-columns:1fr; margin-top:0">
+            <div class="feldkarte"><b id="dOffen">—</b><p id="dZeiten"></p>
+              <div class="pruefchip" style="margin-top:12px">Zeiten bestätigen</div></div>
+            <div class="feldkarte">
+              <b>Direkt erreichbar</b>
+              <p style="margin-bottom:14px">Anrufen, schreiben oder die Terminanfrage ausfüllen.</p>
+              <div style="display:flex; gap:9px; flex-wrap:wrap">
+                <a class="knopf" href="tel:+49891296294">Anrufen</a>
+                <button class="knopf knopf--klar" data-termin>Termin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div id="dFuss"></div>
+
+<script src="../assets/salon-data.js"></script>
+<script src="../assets/basis.js"></script>
+<script>
+(function(){
+var S = window.SALON, B = window.Basis;
+document.getElementById("dNav").innerHTML = B.navigation();
+B.start("D — Studio D");
+
+/* Schalter in der Modus-Leiste */
+document.querySelector(".labor").addEventListener("click", function(e){
+  var b = e.target.closest("[data-schalt]"); if(!b) return;
+  B.setzen(b.getAttribute("data-schalt"), b.getAttribute("data-wert"));
+});
+
+var BESCHREIBUNG = {
+  puls:      "Kompakt, kräftige Farben, in Bewegung.",
+  signatur:  "Ausgewogen — die Voreinstellung.",
+  souveraen: "Größer, kontrastreicher, ohne Bewegung."
+};
+function beschriften(){
+  document.getElementById("dWas").textContent = BESCHREIBUNG[B.zustand().publikum] || "";
+  var o = B.offenJetzt();
+  document.getElementById("dOffen").textContent = o.text;
+}
+window.addEventListener("stilwechsel", beschriften);
+
+/* Laufband */
+var worte = ["La Biosthétique Partnersalon","Meisterbetrieb seit 2001","Maxvorstadt","Farbe · Schnitt · Pflege","Termin per WhatsApp","Keine Datenweitergabe"];
+document.getElementById("dBand").innerHTML = (worte.concat(worte)).map(function(w){
+  return '<span>'+B.esc(w)+' &nbsp;·</span>'; }).join("");
+
+/* Leistungen */
+document.getElementById("dListe").innerHTML = S.gruppen.map(function(g){
+  return B.leistungenVon(g.id).map(function(l){
+    return '<button class="reihe2" data-leistung="'+l.nr+'">'
+      + '<span class="reihe2__nr">'+l.nr.replace("SRV-","")+'</span>'
+      + '<span class="reihe2__n">'+B.esc(l.n)+'</span>'
+      + '<span class="reihe2__p">'+B.preisText(l)+'</span>'
+      + '<span class="reihe2__t">'+B.esc(g.titel)+' · etwa '+l.d+' Minuten</span></button>';
+  }).join("");
+}).join("");
+
+/* Team */
+document.getElementById("dTeam").innerHTML = S.team.leute.map(function(p){
+  return '<figure><img src="'+B.bild(p.bild)+'" alt="'+B.esc(p.name)+'" loading="lazy">'
+    + '<span>'+B.esc(p.rolle)+'</span><b>'+B.esc(p.name)+'</b><p>'+B.esc(p.koennen)+'</p></figure>';
+}).join("");
+
+/* Galerie */
+document.getElementById("dGal").innerHTML = S.galerie.map(function(x){
+  return '<button data-gross="'+x.b+'" data-text="'+B.esc(x.t)+'" aria-label="'+B.esc(x.t)+'">'
+    + '<img src="'+B.bild(x.b)+'" alt="'+B.esc(x.t)+'" loading="lazy"></button>';
+}).join("");
+
+/* Produkte */
+document.getElementById("dProd").innerHTML = S.produkte.map(function(p){
+  return '<div class="feldkarte"><b>'+B.esc(p.linie)+'</b>'
+    + '<p style="color:var(--ak); font-weight:600; margin-bottom:6px">'+B.esc(p.fuer)+'</p>'
+    + '<p>'+B.esc(p.was)+'</p></div>';
+}).join("");
+
+/* Karriere */
+document.getElementById("dKarriere").innerHTML = S.karriere.map(function(k){
+  var t = "Guten Tag, ich interessiere mich für die Stelle: " + k.titel + ".";
+  return '<div class="feldkarte"><p style="color:var(--ak); font-weight:700; font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 8px">'+B.esc(k.art)+'</p>'
+    + '<b>'+B.esc(k.titel)+'</b><p style="margin-bottom:14px">'+B.esc(k.text)+'</p>'
+    + '<a class="knopf" href="'+B.watLink(t)+'" target="_blank" rel="noopener">Kurz bewerben</a></div>';
+}).join("");
+
+/* Öffnungszeiten */
+document.getElementById("dZeiten").innerHTML = S.oeffnung.tage.map(function(d){
+  return d.kurz + " " + d.text; }).join("<br>");
+
+B.karte(document.getElementById("dKarte"));
+document.getElementById("dFuss").innerHTML = B.fuss();
+beschriften();
+})();
+</script>
+</body>
+</html>
