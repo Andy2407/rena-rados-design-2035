@@ -51,13 +51,36 @@ p{margin:0 0 1em}
 .nurlesen{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ak); outline-offset:3px; border-radius:4px}
 
-/* ---------- Komfort-Modus: größer, ruhiger, kontrastreicher ---------- */
-[data-komfort="1"]{ --grund:20px; --zeile:1.78; }
-[data-komfort="1"][data-stil="feminin"]{ --tx2:#3c372f; --tx3:#5d564c; --linie:#cfc3b1 }
-[data-komfort="1"][data-stil="maskulin"]{ --tx2:#ddd8cf; --tx3:#b3ada2; --linie:#45423c }
-[data-komfort="1"] .knopf{ padding:19px 30px }
-[data-komfort="1"] *{ animation:none!important; transition-duration:.01ms!important }
-[data-komfort="1"] .zart{ opacity:1!important }
+/* ---------- Zielpublikum: Puls · Signatur · Souverän ----------
+   Puls      = kompakt, kräftig, schnell      (jüngeres Publikum)
+   Signatur  = ausgewogen, Voreinstellung     (mittleres Publikum)
+   Souverän  = groß, kontrastreich, ruhig     (älteres Publikum)
+   Sichtbar sind nur diese drei Wörter, nie eine Altersangabe.
+   ------------------------------------------------------------- */
+[data-publikum="puls"]{
+  --grund:16px; --zeile:1.5;  --takt:clamp(42px,5vw,82px);
+  --r:9px;  --r-gross:16px; --tipp:48px; --spur:.02em;
+}
+[data-publikum="signatur"]{
+  --grund:17px; --zeile:1.65; --takt:clamp(56px,7vw,116px);
+  --r:14px; --r-gross:26px; --tipp:52px; --spur:0;
+}
+[data-publikum="souveraen"]{
+  --grund:20px; --zeile:1.8;  --takt:clamp(64px,8vw,128px);
+  --r:18px; --r-gross:32px; --tipp:60px; --spur:.01em;
+}
+/* Souverän: höherer Kontrast, keine Bewegung, größere Flächen */
+[data-publikum="souveraen"][data-stil="feminin"]{ --tx2:#36312a; --tx3:#554e45; --linie:#cbbfae }
+[data-publikum="souveraen"][data-stil="maskulin"]{ --tx2:#e2ddd4; --tx3:#b8b2a8; --linie:#494640 }
+[data-publikum="souveraen"] *{ animation:none!important; transition-duration:.01ms!important }
+[data-publikum="souveraen"] .zart{ opacity:1!important }
+[data-publikum="souveraen"] .knopf{ padding:20px 34px; font-size:16.5px }
+[data-publikum="souveraen"] .feld input,
+[data-publikum="souveraen"] .feld select,
+[data-publikum="souveraen"] .feld textarea{ font-size:18px; padding:18px }
+/* Puls: engere Typografie, kräftigere Kanten */
+[data-publikum="puls"] h1,[data-publikum="puls"] h2{ letter-spacing:-.03em }
+[data-publikum="puls"] .knopf{ padding:14px 24px; font-size:14.5px }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition-duration:.01ms!important; scroll-behavior:auto} }
 
 /* ---------- Ausbaustufen: was bei Stufe 1 und 2 verschwindet ---------- */
@@ -70,9 +93,9 @@ p{margin:0 0 1em}
   background:var(--ak); color:var(--ak-tx);
   font-weight:600; font-size:15px; letter-spacing:.01em; text-decoration:none;
   cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s;
-  min-height:52px;
+  min-height:var(--tipp,52px);
 }
-.knopf:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(184,150,46,.3) }
+.knopf:hover{ transform:translateY(-2px); box-shadow:0 10px 26px color-mix(in srgb, var(--ak) 34%, transparent) }
 .knopf:active{ transform:translateY(0) }
 .knopf--klar{ background:transparent; color:var(--tx); border-color:var(--linie) }
 .knopf--klar:hover{ border-color:var(--ak); box-shadow:none }
@@ -86,10 +109,10 @@ p{margin:0 0 1em}
 }
 .pruefchip{
   display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
-  background:rgba(184,150,46,.14); border:1px dashed var(--ak); color:var(--ak);
+  background:color-mix(in srgb, var(--ak) 13%, transparent); border:1px dashed var(--ak); color:var(--ak);
   font-size:12px; font-weight:600; letter-spacing:.02em; font-family:var(--sans);
 }
-[data-stil="maskulin"] .pruefchip{ background:rgba(217,187,99,.12) }
+@supports not (background: color-mix(in srgb, red 50%, blue)){ .pruefchip{ background:transparent } }
 .punkt{ width:8px; height:8px; border-radius:50%; background:#2fa36b; flex:none }
 .punkt--zu{ background:#c0564a }
 .zart{ color:var(--tx3) }
@@ -142,7 +165,7 @@ p{margin:0 0 1em}
   background:var(--bg3); color:var(--tx); font:inherit; min-height:52px;
 }
 .feld textarea{ min-height:110px; resize:vertical }
-.feld input:focus,.feld select:focus,.feld textarea:focus{ border-color:var(--ak); outline:none; box-shadow:0 0 0 3px rgba(184,150,46,.18) }
+.feld input:focus,.feld select:focus,.feld textarea:focus{ border-color:var(--ak); outline:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--ak) 22%, transparent) }
 
 /* ---------- Gesprächsfenster (FAQ-Assistent) ---------- */
 .bot{ position:fixed; right:18px; bottom:18px; z-index:960 }
@@ -183,3 +206,46 @@ p{margin:0 0 1em}
 .fuss a:hover{ color:var(--ak) }
 .fuss__unten{ border-top:1px solid var(--linie); padding-top:22px; display:flex; flex-wrap:wrap; gap:14px;
   justify-content:space-between; font-size:12.5px; color:var(--tx3) }
+
+
+/* =========================================================
+   NAVIGATIONSLEISTE — in allen Varianten oben, Inhalt gleich,
+   Gestaltung je Variante über die eigenen Farbtokens.
+   Auf dem Handy waagerecht schiebbar statt im Klappmenü versteckt.
+   ========================================================= */
+.nav{
+  position:sticky; top:var(--vl-h, 0px); z-index:850;
+  background:color-mix(in srgb, var(--bg) 93%, transparent);
+  border-bottom:1px solid var(--linie);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+}
+@supports not (background: color-mix(in srgb, red 50%, blue)){ .nav{ background:var(--bg) } }
+.nav__in{ width:var(--breite); max-width:100%; margin-inline:auto;
+  display:flex; align-items:center; gap:clamp(10px,2vw,22px); padding:11px 0; }
+.nav__marke{ font-family:var(--serif); font-size:clamp(17px,1.8vw,21px); text-decoration:none;
+  color:var(--tx); white-space:nowrap; letter-spacing:-.01em; flex:none; line-height:1.1 }
+.nav__marke em{ font-style:italic; color:var(--ak) }
+.nav__marke small{ display:block; font-family:var(--sans); font-size:9.5px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--tx3); font-weight:700; margin-top:2px }
+.nav__links{ display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; flex:1;
+  -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; margin:0; padding:0; list-style:none }
+.nav__links::-webkit-scrollbar{ display:none }
+.nav__links a{
+  display:inline-flex; align-items:center; white-space:nowrap; text-decoration:none;
+  padding:10px 13px; border-radius:999px; font-size:14.5px; font-weight:500; color:var(--tx2);
+  min-height:var(--tipp,44px); scroll-snap-align:start; letter-spacing:var(--spur,0);
+}
+.nav__links a:hover{ color:var(--ak); background:color-mix(in srgb, var(--ak) 10%, transparent) }
+.nav__links a[aria-current="true"]{ color:var(--ak); font-weight:700 }
+.nav__tat{ flex:none; display:flex; gap:8px; align-items:center }
+.nav__tat .knopf{ padding:11px 20px; font-size:14px; min-height:var(--tipp,44px) }
+.nav__tel{ display:inline-flex; align-items:center; gap:7px; text-decoration:none; color:var(--tx2);
+  font-size:14px; font-weight:600; white-space:nowrap; padding:10px 12px; border-radius:999px;
+  border:1px solid var(--linie); min-height:var(--tipp,44px) }
+.nav__tel:hover{ border-color:var(--ak); color:var(--ak) }
+@media(max-width:900px){ .nav__tel span{ display:none } .nav__marke small{ display:none } }
+@media(max-width:620px){
+  .nav__in{ flex-wrap:wrap; gap:9px; padding:9px 0 }
+  .nav__links{ order:3; width:100%; margin-inline:calc(50% - 50vw); padding-inline:calc(50vw - 50%) }
+  .nav__tat{ margin-left:auto }
+}

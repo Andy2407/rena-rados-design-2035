@@ -10,6 +10,21 @@
 <meta name="description" content="Gestaltungsentwurf B für Rena Rados Friseure, München Maxvorstadt. Unverbindlicher Entwurf, nicht die Live-Seite.">
 <link rel="stylesheet" href="../assets/basis.css">
 <style>
+/* ===== Farbwelt B — Tiefblau & Kupfer ===== */
+[data-stil="feminin"]{
+  --bg:#f1f5f7; --bg2:#e5ecf0; --bg3:#ffffff;
+  --tx:#0f1a24; --tx2:#4a5b69; --tx3:#7b8b97;
+  --ak:#b4603a; --ak-tx:#ffffff;
+  --linie:#d4dfe6; --karte:#ffffff;
+  --schatten:0 2px 4px rgba(15,26,36,.05), 0 16px 44px rgba(15,26,36,.1);
+}
+[data-stil="maskulin"]{
+  --bg:#0a1118; --bg2:#111a23; --bg3:#16212c;
+  --tx:#e9eef3; --tx2:#9fb0bd; --tx3:#6d7f8c;
+  --ak:#e08a5a; --ak-tx:#0a1118;
+  --linie:#223040; --karte:#101a23;
+  --schatten:0 2px 4px rgba(0,0,0,.5), 0 20px 52px rgba(0,0,0,.6);
+}
 /* ===== B — SALON 2035: Kachelwand, alles auf einen Blick ===== */
 body{ background:var(--bg) }
 .os{ width:min(1340px,94vw); margin-inline:auto; padding:22px 0 80px }
@@ -105,6 +120,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
 <body>
 <a href="#wand" class="nurlesen">Zum Inhalt springen</a>
 
+<div id="bNav"></div>
 <div class="os">
   <div class="band">
     <span class="band__os">Salon 2035</span>
@@ -116,7 +132,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
   <main class="wand" id="wand">
 
     <!-- 01 Hero -->
-    <section class="k k--held k--w3 k--h2">
+    <section class="k k--held k--w3 k--h2" id="top">
       <img data-stilbild data-stilbild-feminin="5c4e01abcb" data-stilbild-maskulin="793c0fde27" src="" alt="Beispielbild aus einem Salon">
       <div class="marke2035"><span>2035</span> Rena Rados Friseure</div>
       <div class="held__tx">
@@ -173,7 +189,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
     </a>
 
     <!-- 05 Leistungen -->
-    <button class="k k--w2" id="bLeistungen">
+    <button class="k k--w2" id="leistungen">
       <span class="k__nr">05</span>
       <p class="k__ue">26 Leistungen</p>
       <p class="k__t">Schnitt · Farbe · Hair Spa · Beauty</p>
@@ -182,7 +198,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
     </button>
 
     <!-- 06 Haar-Check -->
-    <section class="k k--h2" data-ab="3">
+    <section class="k k--h2" id="beratung" data-ab="3">
       <span class="k__nr">06</span>
       <p class="k__ue">Haar-Check</p>
       <div class="schritte" id="cSchritte"><i data-an></i><i></i><i></i></div>
@@ -192,16 +208,16 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
     </section>
 
     <!-- 07 Galerie -->
-    <section class="k k--w2">
+    <section class="k k--w2" id="galerie">
       <span class="k__nr">07</span>
-      <p class="k__ue">Arbeiten</p>
+      <p class="k__ue" id="galerieMarke">Arbeiten</p>
       <p class="k__t">Aus dem Salon</p>
       <div class="mosaik" id="bMosaik"></div>
       <p class="k__p" style="margin-top:10px; font-size:12.5px">Beispielbilder — vor dem Livegang durch Renas eigene Fotos ersetzt.</p>
     </section>
 
     <!-- 08 Team -->
-    <section class="k k--w2">
+    <section class="k k--w2" id="team">
       <span class="k__nr">08</span>
       <p class="k__ue">Wer schneidet</p>
       <p class="k__t">Vier Hände, eine Handschrift</p>
@@ -219,7 +235,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
     </button>
 
     <!-- 10 Produkte -->
-    <button class="k" id="bProdukte" data-ab="2">
+    <button class="k" id="produkte" data-ab="2">
       <span class="k__nr">10</span>
       <p class="k__ue">La Biosthétique</p>
       <p class="k__t">Pflege für zu Hause</p>
@@ -235,7 +251,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
     </a>
 
     <!-- 12 Anfahrt -->
-    <section class="k k--w2">
+    <section class="k k--w2" id="kontakt">
       <span class="k__nr">12</span>
       <p class="k__ue">Herkommen</p>
       <p class="k__t">Erzgießereistr. 51</p>
@@ -244,7 +260,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
     </section>
 
     <!-- 13 Karriere -->
-    <button class="k" id="bKarriere" data-ab="2">
+    <button class="k" id="karriere" data-ab="2">
       <span class="k__nr">13</span>
       <p class="k__ue">Arbeiten hier</p>
       <p class="k__t">Wir suchen Handwerk</p>
@@ -278,6 +294,7 @@ button.k:hover, a.k:hover{ transform:translateY(-3px); border-color:var(--ak); b
 <script>
 (function(){
 var S = window.SALON, B = window.Basis;
+document.getElementById("bNav").innerHTML = B.navigation();
 B.start("B — Salon 2035");
 
 /* Uhr und Status */
@@ -330,7 +347,7 @@ document.getElementById("bGruppen").innerHTML = S.gruppen.map(function(g){
   var ab = Math.min.apply(null, n.map(B.abPreis));
   return '<button type="button" data-gruppe="'+g.id+'"><b>'+B.esc(g.titel)+'</b><span>'+n.length+' Leistungen · ab '+B.eur(ab)+'</span></button>';
 }).join("");
-document.getElementById("bLeistungen").addEventListener("click", function(e){
+document.getElementById("leistungen").addEventListener("click", function(e){
   var g = e.target.closest("[data-gruppe]");
   var gid = g ? g.getAttribute("data-gruppe") : null;
   e.preventDefault();
@@ -433,7 +450,8 @@ document.getElementById("cWahl").addEventListener("click", function(e){
 zeichneCheck();
 
 /* Farbweg */
-document.getElementById("bFarbe").onclick = function(){
+document.getElementById("bFarbe").onclick = function(){ B.zeigeFarbweg(); };
+var _altFarbe = function(){
   var von = 5, zu = 7;
   var TON = ["#140f0c","#241a14","#3a2a1e","#543c28","#6f5134","#8d6b45","#ab8a5e","#c6a97d","#dcc79f","#eee0c0"];
   var box = B.oeffneBlatt(
@@ -477,7 +495,7 @@ document.getElementById("bFarbe").onclick = function(){
 };
 
 /* Produkte */
-document.getElementById("bProdukte").onclick = function(){
+document.getElementById("produkte").onclick = function(){
   B.oeffneBlatt('<div class="blatt__kopf"><div><div class="schild">La Biosthétique</div>'
    + '<h2 style="font-size:30px; margin:14px 0 6px">Pflege für zu Hause</h2>'
    + '<p class="zart" style="margin:0; font-size:14px">Welche Linie passt, wird im Termin am echten Haar festgelegt.</p></div>'
@@ -492,7 +510,7 @@ document.getElementById("bProdukte").onclick = function(){
 };
 
 /* Karriere */
-document.getElementById("bKarriere").onclick = function(){
+document.getElementById("karriere").onclick = function(){
   B.oeffneBlatt('<div class="blatt__kopf"><div><div class="schild">Arbeiten im Salon</div>'
    + '<h2 style="font-size:30px; margin:14px 0 0">Wir suchen Handwerk</h2></div>'
    + '<button class="blatt__zu" aria-label="Schließen">&times;</button></div>'

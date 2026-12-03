@@ -10,6 +10,21 @@
 <meta name="description" content="Gestaltungsentwurf C für Rena Rados Friseure, München Maxvorstadt. Unverbindlicher Entwurf, nicht die Live-Seite.">
 <link rel="stylesheet" href="../assets/basis.css">
 <style>
+/* ===== Farbwelt C — Sand & Salbei ===== */
+[data-stil="feminin"]{
+  --bg:#faf8f3; --bg2:#f0ece2; --bg3:#fffefb;
+  --tx:#272722; --tx2:#595a4f; --tx3:#8a8b7e;
+  --ak:#5f7552; --ak-tx:#fffefb;
+  --linie:#e0dbcc; --karte:#fffefb;
+  --schatten:0 2px 4px rgba(40,42,30,.05), 0 16px 44px rgba(40,42,30,.08);
+}
+[data-stil="maskulin"]{
+  --bg:#191b17; --bg2:#21241e; --bg3:#272a23;
+  --tx:#edefe7; --tx2:#aab0a0; --tx3:#7d8475;
+  --ak:#9cb089; --ak-tx:#191b17;
+  --linie:#333730; --karte:#1f221c;
+  --schatten:0 2px 4px rgba(0,0,0,.45), 0 20px 50px rgba(0,0,0,.55);
+}
 /* ===== C — RENA PUR: eine ruhige Seite, nichts lenkt ab ===== */
 :root{ --grund:18px }
 body{ background:var(--bg) }
@@ -100,18 +115,7 @@ button.posten:hover .posten__l b{ color:var(--ak) }
 <body>
 <a href="#inhalt" class="nurlesen">Zum Inhalt springen</a>
 
-<header class="kopfzeile">
-  <div class="kopfzeile__in">
-    <a class="logo" href="#top">Rena <em>Rados</em></a>
-    <nav>
-      <a href="#leistungen">Leistungen</a>
-      <a href="#team">Team</a>
-      <a href="#bilder">Bilder</a>
-      <a href="#kommen">Kommen</a>
-    </nav>
-    <a class="knopf" href="tel:+49891296294">089 1296294</a>
-  </div>
-</header>
+<div id="cNav"></div>
 
 <main id="inhalt">
 
@@ -167,6 +171,17 @@ button.posten:hover .posten__l b{ color:var(--ak) }
   </div>
 </section>
 
+<section class="teil" id="beratung" data-ab="3">
+  <div class="mitte">
+    <div class="ue"><span>Beratung vorab</span><h2>Vor dem Termin schon <em>klarer sehen.</em></h2>
+      <p>Zwei kurze Hilfen, die vollständig in Ihrem Gerät rechnen. Es wird nichts hochgeladen und nichts gespeichert.</p></div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center">
+      <button class="knopf" data-haarcheck>Haar-Check starten</button>
+      <button class="knopf knopf--klar" data-farbweg>Farbe planen</button>
+    </div>
+  </div>
+</section>
+
 <section class="teil" id="team">
   <div class="mitte">
     <div class="ue">
@@ -179,14 +194,14 @@ button.posten:hover .posten__l b{ color:var(--ak) }
   </div>
 </section>
 
-<section class="teil teil--ruhig" id="bilder">
+<section class="teil teil--ruhig" id="galerie">
   <div class="mitte">
     <div class="ue"><span>Arbeiten</span><h2>Aus dem <em>Salon.</em></h2></div>
     <div class="bilder" id="cBilder"></div>
   </div>
 </section>
 
-<section class="teil" id="kommen">
+<section class="teil" id="kontakt">
   <div class="mitte">
     <div class="ue"><span>Öffnungszeiten und Anfahrt</span><h2>Wann und <em>wo.</em></h2></div>
     <div class="zweispalt">
@@ -229,7 +244,7 @@ button.posten:hover .posten__l b{ color:var(--ak) }
     <div class="jahr" aria-hidden="true">2035</div>
     <p>Diese Seite ist so gebaut, dass sie auch in zehn Jahren noch funktioniert: schnell auf jedem Gerät, lesbar in jedem Alter, ohne Daten an fremde Server. Kein Cookie-Fenster, weil es nichts zu fragen gibt.</p>
     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
-      <button class="knopf knopf--klar" onclick="Basis.setzen('komfort', Basis.zustand().komfort==='1'?'0':'1')">Schrift größer stellen</button>
+      <button class="knopf knopf--klar" onclick="Basis.setzen('publikum', Basis.zustand().publikum==='souveraen'?'signatur':'souveraen')">Größer und ruhiger anzeigen</button>
     </div>
   </div>
 </section>
@@ -242,6 +257,7 @@ button.posten:hover .posten__l b{ color:var(--ak) }
 <script>
 (function(){
 var S = window.SALON, B = window.Basis;
+document.getElementById("cNav").innerHTML = B.navigation();
 B.start("C — Rena Pur");
 
 var watext = "Guten Tag, ich hätte gerne einen Termin bei Ihnen.";

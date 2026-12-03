@@ -10,11 +10,26 @@
 <meta name="description" content="Gestaltungsentwurf A für Rena Rados Friseure, München Maxvorstadt. Unverbindlicher Entwurf, nicht die Live-Seite.">
 <link rel="stylesheet" href="../assets/basis.css">
 <style>
+/* ===== Farbwelt A — Porzellan & Bordeaux ===== */
+[data-stil="feminin"]{
+  --bg:#f7f4ef; --bg2:#efe9df; --bg3:#fffdfa;
+  --tx:#1b1714; --tx2:#5a5048; --tx3:#8b8076;
+  --ak:#8e2f3f; --ak-tx:#fffdfa;
+  --linie:#e4dbcd; --karte:#fffdfa;
+  --schatten:0 2px 4px rgba(50,30,25,.05), 0 16px 46px rgba(50,30,25,.08);
+}
+[data-stil="maskulin"]{
+  --bg:#141110; --bg2:#1d1917; --bg3:#231e1b;
+  --tx:#f3eee6; --tx2:#b3a99d; --tx3:#857b70;
+  --ak:#cc5a4e; --ak-tx:#141110;
+  --linie:#322b26; --karte:#1b1715;
+  --schatten:0 2px 4px rgba(0,0,0,.45), 0 20px 50px rgba(0,0,0,.55);
+}
 /* ===== A — ATELIER: redaktioneller Zweispalter wie ein Magazin ===== */
 .buehne{ position:relative; min-height:100vh; display:grid; grid-template-columns:1fr; }
 @media(min-width:1024px){
   .buehne{ grid-template-columns:38% 62%; }
-  .buehne__links{ position:sticky; top:0; height:100vh; }
+  .buehne__links{ position:sticky; top:var(--kopf-h,0px); height:calc(100vh - var(--kopf-h,0px)); }
 }
 .buehne__links{
   background:var(--bg2); border-right:1px solid var(--linie);
@@ -114,8 +129,9 @@
 </head>
 <body>
 <a href="#inhalt" class="nurlesen">Zum Inhalt springen</a>
+<div id="aNav"></div>
 
-<div class="buehne">
+<div class="buehne" id="top">
   <!-- ===== Linke Bühne ===== -->
   <aside class="buehne__links">
     <div>
@@ -175,7 +191,7 @@
       <div class="liste" id="aListe"></div>
     </section>
 
-    <section class="abschnitt" data-ab="3">
+    <section class="abschnitt" data-ab="3" id="beratung">
       <span class="nr" aria-hidden="true">03</span>
       <p class="kopf">Beratung vorab</p>
       <h2 class="h2">Vor dem Termin schon <em>klarer sehen.</em></h2>
@@ -221,7 +237,7 @@
       </div>
     </section>
 
-    <section class="abschnitt">
+    <section class="abschnitt" id="galerie">
       <span class="nr" aria-hidden="true">04</span>
       <p class="kopf">Arbeiten</p>
       <h2 class="h2">Was hier <em>entsteht.</em></h2>
@@ -229,7 +245,7 @@
       <div class="streifen" id="aGalerie"></div>
     </section>
 
-    <section class="abschnitt">
+    <section class="abschnitt" id="team">
       <span class="nr" aria-hidden="true">05</span>
       <p class="kopf">Das Team</p>
       <h2 class="h2">Vier Hände, <em>eine Handschrift.</em></h2>
@@ -238,7 +254,7 @@
       <div class="koepfe" id="aTeam"></div>
     </section>
 
-    <section class="abschnitt" data-ab="2">
+    <section class="abschnitt" data-ab="2" id="produkte">
       <span class="nr" aria-hidden="true">06</span>
       <p class="kopf">Pflege für zu Hause</p>
       <h2 class="h2">La Biosthétique — <em>eine Marke, ein System.</em></h2>
@@ -247,7 +263,7 @@
       <p class="fliess" style="margin-top:22px">Geschenkgutscheine ab 25 € erhältlich, drei Jahre gültig.</p>
     </section>
 
-    <section class="abschnitt" data-ab="2">
+    <section class="abschnitt" data-ab="2" id="karriere">
       <span class="nr" aria-hidden="true">07</span>
       <p class="kopf">Arbeiten im Salon</p>
       <h2 class="h2">Wir suchen <em>Handwerk.</em></h2>
@@ -275,6 +291,7 @@
 <script>
 (function(){
 var S = window.SALON, B = window.Basis;
+document.getElementById("aNav").innerHTML = B.navigation();
 B.start("A — Atelier 2035");
 
 /* Öffnungsstatus */

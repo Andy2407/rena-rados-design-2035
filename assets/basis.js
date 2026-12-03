@@ -9,14 +9,22 @@ var Basis = window.Basis = {};
 var SPEICHER = "rena_entwurf_2035";
 
 /* ---------------- Zustand ---------------- */
-var zustand = { stil:"feminin", stufe:"3", komfort:"0" };
-try{ var g = JSON.parse(localStorage.getItem(SPEICHER)||"{}"); Object.assign(zustand, g); }catch(e){}
+var zustand = { stil:"feminin", stufe:"3", publikum:"signatur" };
+var PUBLIKUM = ["puls","signatur","souveraen"];
+try{
+  var g = JSON.parse(localStorage.getItem(SPEICHER)||"{}");
+  if(g.komfort === "1" && !g.publikum) g.publikum = "souveraen";   /* alter Komfort-Schalter */
+  delete g.komfort;
+  Object.assign(zustand, g);
+  if(PUBLIKUM.indexOf(zustand.publikum) < 0) zustand.publikum = "signatur";
+}catch(e){}
 
 function anwenden(){
   var h = document.documentElement;
   h.setAttribute("data-stil", zustand.stil);
   h.setAttribute("data-stufe", zustand.stufe);
-  h.setAttribute("data-komfort", zustand.komfort);
+  h.setAttribute("data-publikum", zustand.publikum);
+  h.removeAttribute("data-komfort");
   document.querySelectorAll("[data-schalt]").forEach(function(b){
     var art = b.getAttribute("data-schalt"), wert = b.getAttribute("data-wert");
     b.setAttribute("aria-pressed", String(zustand[art] === wert));
@@ -98,11 +106,15 @@ Basis.leiste = function(name){
    + '<div class="vl__marke">Entwurf <b>'+esc(name)+'</b></div>'
    + knopfgruppe("Stil","stil",[["feminin","Feminin"],["maskulin","Maskulin"]])
    + knopfgruppe("Ausbaustufe","stufe",[["1","1 Visitenkarte"],["2","2 Komfort"],["3","3 Vollausbau"]])
-   + knopfgruppe("Komfort","komfort",[["0","Normal"],["1","Große Schrift"]])
+   + knopfgruppe("Zielpublikum","publikum",[["puls","Puls"],["signatur","Signatur"],["souveraen","Souverän"]])
    + '<a class="vl__back" href="'+WURZEL+'/index.html">Übersicht &rsaquo;</a>'
-   + '<div class="vl__hint">Diese dunkle Leiste ist nur zum Vorführen da und gehört nicht zur fertigen Seite.</div>'
+   + '<div class="vl__hint">Vorführ-Leiste, gehört nicht zur fertigen Seite. Puls = kompakt und kräftig &middot; Signatur = ausgewogen &middot; Souverän = groß, kontrastreich, ohne Bewegung.</div>'
    + '</div>';
   document.body.insertBefore(el, document.body.firstChild);
+  function hoehe(){ document.documentElement.style.setProperty("--vl-h", el.offsetHeight + "px"); }
+  hoehe();
+  window.addEventListener("resize", hoehe);
+  if(window.ResizeObserver) new ResizeObserver(hoehe).observe(el);
   el.addEventListener("click", function(e){
     var b = e.target.closest("[data-schalt]"); if(!b) return;
     Basis.setzen(b.getAttribute("data-schalt"), b.getAttribute("data-wert"));
@@ -113,6 +125,52 @@ function knopfgruppe(titel, art, paare){
     + paare.map(function(p){ return '<button type="button" data-schalt="'+art+'" data-wert="'+p[0]+'" aria-pressed="false">'+p[1]+'</button>'; }).join("")
     + '</div>';
 }
+
+/* ---------------- Navigationsleiste ----------------
+   Gleicher Inhalt in allen Varianten. Punkte verschwinden mit der
+   Ausbaustufe: Beratung ab Stufe 3, Produkte und Karriere ab Stufe 2.
+   --------------------------------------------------- */
+Basis.NAVPUNKTE = [
+  { id:"leistungen", t:"Leistungen", ab:1 },
+  { id:"beratung",   t:"Beratung",   ab:3 },
+  { id:"team",       t:"Team",       ab:1 },
+  { id:"galerie",    t:"Galerie",    ab:1 },
+  { id:"produkte",   t:"Produkte",   ab:2 },
+  { id:"karriere",   t:"Karriere",   ab:2 },
+  { id:"kontakt",    t:"Kontakt",    ab:1 }
+];
+Basis.navigation = function(o){
+  o = o || {};
+  var marke = o.marke || ('Rena <em>Rados</em><small>' + S.ort + ' \u00b7 ' + S.stadtteil + '</small>');
+  var punkte = Basis.NAVPUNKTE.map(function(n){
+    return '<li'+(n.ab>1?' data-ab="'+n.ab+'"':'')+'><a href="#'+n.id+'">'+n.t+'</a></li>';
+  }).join("");
+  var tel = '<a class="nav__tel" href="tel:'+S.telefon_e164+'" aria-label="Anrufen">'
+    + '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+    + '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+    + '<span>'+S.telefon+'</span></a>';
+  return '<header class="nav"><div class="nav__in">'
+    + '<a class="nav__marke" href="#top">'+marke+'</a>'
+    + '<ul class="nav__links">'+punkte+'</ul>'
+    + '<div class="nav__tat">'+tel+'<button class="knopf" data-termin>Termin</button></div>'
+    + '</div></header>';
+};
+Basis.navMitlesen = function(){
+  /* Punkte ohne Ziel auf dieser Seite entfernen */
+  document.querySelectorAll(".nav__links a").forEach(function(a){
+    if(!document.querySelector(a.getAttribute("href"))) a.parentNode.remove();
+  });
+  var links = [].slice.call(document.querySelectorAll(".nav__links a"));
+  if(!links.length || !window.IntersectionObserver) return;
+  var ziele = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  var beo = new IntersectionObserver(function(eintraege){
+    eintraege.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a,i){ a.setAttribute("aria-current", String(ziele[i] === e.target)); });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ziele.forEach(function(z){ if(z) beo.observe(z); });
+};
 
 /* ---------------- Leuchtkasten ---------------- */
 var lk;
@@ -318,6 +376,136 @@ Basis.zeigeTermin = function(vorgabe){
   kalender(); zeiten();
 };
 
+/* ---------------- Beratung: Haar-Check und Farbweg ----------------
+   Beide rechnen vollstaendig im Geraet. Kein Foto, keine Uebertragung.
+   Werden von mehreren Varianten genutzt.
+   ------------------------------------------------------------------ */
+var PFLEGE = {
+  gesund:  { l:"Essentiel Classic",                        w:"Erhalten, was gut ist" },
+  trocken: { l:"Structure Repair · Nourishing",        w:"Feuchtigkeit und Geschmeidigkeit" },
+  brueche: { l:"Structure Repair plus Haarschutzkomplex",   w:"Struktur von innen stabilisieren" },
+  fein:    { l:"Volume",                                    w:"Stand und Fülle ohne Beschweren" }
+};
+var KOPFHAUT = {
+  normal:   { l:"",                                 b:"" },
+  trocken:  { l:"Methode Hydratante",               b:"Entspannung für die Kopfhaut" },
+  fettig:   { l:"Methode Stabilisante",             b:"Energie für die Kopfhaut" },
+  schuppen: { l:"Methode Pellicules",               b:"Anti-Schuppen Behandlung" },
+  ausfall:  { l:"Methode Regenerante · Bio-Fanelan", b:"Energie für die Kopfhaut" }
+};
+var CHEMIESATZ = {
+  nichts: "Ohne chemische Vorbehandlung ist das Haar aufnahmefähig — Pflege wirkt hier besonders schnell.",
+  farbe:  "Bei regelmäßiger Coloration hält Farbschutz die Farbe länger satt.",
+  blond:  "Nach Blondierung braucht die innere Struktur Unterstützung, nicht nur Glanz an der Oberfläche.",
+  viel:   "Mehrfach aufgehelltes Haar sollte vor der nächsten Chemie beurteilt werden — das geht nur im Salon, am echten Haar."
+};
+Basis.haarEmpfehlung = function(zustandHaar, kopf, chemie){
+  var p = PFLEGE[zustandHaar], k = KOPFHAUT[kopf], b = [];
+  if(zustandHaar === "trocken")      b.push("Expert Treatment Oil Therapy");
+  else if(zustandHaar === "brueche") b.push("Expert Treatment 2-Phasen");
+  else                                b.push("Intensivhaarpflege");
+  if(k.b) b.push(k.b);
+  if(chemie === "blond" || chemie === "viel") b.push("Molekularer Haarschutzkomplex");
+  var preis = 0, dauer = 0;
+  b.forEach(function(n){
+    var l = S.leistungen.filter(function(x){ return x.n === n; })[0];
+    if(l){ preis += abPreis(l); dauer += l.d; }
+  });
+  return { pflege:p, kopfhaut:k, behandlungen:b, preis:preis, dauer:dauer, satz:CHEMIESATZ[chemie] };
+};
+Basis.zeigeHaarCheck = function(){
+  var w = { zustand:"gesund", kopf:"normal", chemie:"nichts" };
+  var FRAGEN = [
+    { s:"zustand", f:"Wie fühlt sich Ihr Haar an?", a:[["gesund","Gesund und kräftig"],["trocken","Trocken und stumpf"],["brueche","Spröde, es bricht ab"],["fein","Fein, ohne Stand"]] },
+    { s:"kopf",    f:"Und die Kopfhaut?",               a:[["normal","Unauffällig"],["trocken","Spannt oder juckt"],["fettig","Wird schnell fettig"],["schuppen","Schuppen"],["ausfall","Haar wird dünner"]] },
+    { s:"chemie",  f:"Was ist chemisch passiert?",      a:[["nichts","Nichts"],["farbe","Regelmäßig gefärbt"],["blond","Blondiert oder Strähnen"],["viel","Mehrfach aufgehellt"]] }
+  ];
+  var box = Basis.oeffneBlatt(
+      '<div class="blatt__kopf"><div><div class="schild">Haar-Check</div>'
+    + '<h2 style="font-size:clamp(25px,4vw,32px); margin:14px 0 6px">Was braucht Ihr Haar?</h2>'
+    + '<p class="zart" style="margin:0; font-size:14.5px">Drei Fragen. Die Antwort entsteht in Ihrem Gerät und wird nirgends gespeichert.</p></div>'
+    + '<button class="blatt__zu" aria-label="Schließen">&times;</button></div>'
+    + FRAGEN.map(function(q){
+        return '<label class="feld"><span>'+q.f+'</span><select data-hc="'+q.s+'">'
+          + q.a.map(function(x){ return '<option value="'+x[0]+'">'+x[1]+'</option>'; }).join("")
+          + '</select></label>';
+      }).join("")
+    + '<div id="hcErg"></div>');
+  function rechnen(){
+    box.querySelectorAll("[data-hc]").forEach(function(sel){ w[sel.getAttribute("data-hc")] = sel.value; });
+    var e = Basis.haarEmpfehlung(w.zustand, w.kopf, w.chemie);
+    box.querySelector("#hcErg").innerHTML =
+        '<div class="karte" style="padding:20px 22px; border-left:3px solid var(--ak)">'
+      + '<h3 style="font-family:var(--serif); font-size:21px; margin:0 0 10px">Vorschlag für das Gespräch</h3>'
+      + '<p style="margin:0 0 9px; font-size:15px"><b>Pflegelinie:</b> '+e.pflege.l+' — '+e.pflege.w
+      + (e.kopfhaut.l ? '<br><b>Kopfhaut:</b> '+e.kopfhaut.l : '')+'</p>'
+      + '<p style="margin:0 0 9px; font-size:15px"><b>Passende Behandlungen:</b> '+e.behandlungen.join(", ")+'</p>'
+      + '<p style="margin:0 0 12px; font-size:14.5px; color:var(--tx2)">'+e.satz+'</p>'
+      + '<p style="margin:0 0 14px; font-size:15px"><b>Zusätzlich etwa '+eur(e.preis)+' und '+e.dauer+' Minuten</b> zum eigentlichen Termin.</p>'
+      + '<button class="knopf" data-termin="'+esc(e.behandlungen[0])+'">Damit einen Termin anfragen</button></div>'
+      + '<p class="zart" style="font-size:12.5px; margin:12px 0 0">Ein Vorschlag auf Basis Ihrer Angaben, keine Diagnose. Entschieden wird im Salon am echten Haar.</p>';
+  }
+  box.addEventListener("change", rechnen);
+  rechnen();
+};
+var FARBTON = ["#140f0c","#241a14","#3a2a1e","#543c28","#6f5134","#8d6b45","#ab8a5e","#c6a97d","#dcc79f","#eee0c0"];
+Basis.farbWeg = function(von, zu){
+  var d = zu - von, technik, hinweis, nr;
+  if(d <= 0 && Math.abs(d) <= 1){ technik="Coloration Ansatz"; nr="SRV-011";
+    hinweis="Auffrischen oder minimal vertiefen. Ein Termin genügt."; }
+  else if(d < -1){ technik="Coloration Ansatz & Längen"; nr="SRV-012";
+    hinweis="Dunkler geht in einem Termin. Entscheidend ist der Unterton, damit es nicht stumpf wirkt."; }
+  else if(d === 1){ technik="Strähnen Oberkopf"; nr="SRV-015";
+    hinweis="Eine Stufe heller wirkt über feine Strähnen natürlicher als über eine Flächenfarbe."; }
+  else if(d === 2){ technik="Balayage"; nr="SRV-017";
+    hinweis="Zwei Stufen gelingen weich über die Freihandtechnik — der Ansatz wächst unauffällig heraus."; }
+  else if(d === 3){ technik="Air Touch"; nr="SRV-018";
+    hinweis="Drei Stufen sind deutlich sichtbar. Air Touch macht den Übergang besonders weich."; }
+  else { technik="Blond Ansatz & Längen"; nr="SRV-014";
+    hinweis="Mehr als drei Stufen sind in der Regel <b>nicht in einem Termin</b> zu schaffen. Realistisch sind zwei bis drei Sitzungen mit Pflege dazwischen."; }
+  var l = S.leistungen.filter(function(x){ return x.n === technik; })[0];
+  return { technik:technik, hinweis:hinweis, nr:nr, leistung:l };
+};
+Basis.zeigeFarbweg = function(){
+  var von = 5, zu = 7;
+  var box = Basis.oeffneBlatt(
+      '<div class="blatt__kopf"><div><div class="schild">Farbe planen</div>'
+    + '<h2 style="font-size:clamp(25px,4vw,32px); margin:14px 0 6px">Wie weit ist es bis zum Ziel?</h2>'
+    + '<p class="zart" style="margin:0; font-size:14.5px">1 ist tiefschwarz, 10 ist hellblond.</p></div>'
+    + '<button class="blatt__zu" aria-label="Schließen">&times;</button></div>'
+    + '<p style="font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--tx3); margin:0 0 6px">Heute</p>'
+    + '<div id="fwVon" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:16px"></div>'
+    + '<p style="font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--tx3); margin:0 0 6px">Ziel</p>'
+    + '<div id="fwZu" style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:18px"></div>'
+    + '<div id="fwErg"></div>');
+  function skala(el, wert, setzen){
+    el.innerHTML = FARBTON.map(function(c,i){
+      return '<button type="button" data-s="'+(i+1)+'" aria-label="Stufe '+(i+1)+'" aria-pressed="'+((i+1)===wert)+'" '
+        + 'style="width:44px;height:44px;border-radius:9px;cursor:pointer;font-weight:700;font-size:13px;'
+        + 'background:'+c+'; color:'+(i>5?"#1d1a16":"#f4f1ea")+'; border:1px solid var(--linie);'
+        + ((i+1)===wert ? "outline:3px solid var(--ak); outline-offset:2px" : "")+'">'+(i+1)+'</button>';
+    }).join("");
+    el.querySelectorAll("[data-s]").forEach(function(b){
+      b.onclick = function(){ setzen(+b.getAttribute("data-s")); };
+    });
+  }
+  function rechnen(){
+    skala(box.querySelector("#fwVon"), von, function(v){ von = v; rechnen(); });
+    skala(box.querySelector("#fwZu"),  zu,  function(v){ zu  = v; rechnen(); });
+    var r = Basis.farbWeg(von, zu);
+    box.querySelector("#fwErg").innerHTML =
+        '<div class="karte" style="padding:20px 22px; border-left:3px solid var(--ak)">'
+      + '<h3 style="font-family:var(--serif); font-size:21px; margin:0 0 9px">Von Stufe '+von+' auf Stufe '+zu+'</h3>'
+      + '<p style="font-size:14.5px; color:var(--tx2); margin-bottom:9px">'+r.hinweis+'</p>'
+      + '<p style="font-size:14.5px; margin-bottom:12px"><b>'+r.technik+'</b> · ab '+eur(abPreis(r.leistung))
+      + ' · etwa '+r.leistung.d+' Minuten'+(r.leistung.ca ? " (Richtwert)" : "")+'</p>'
+      + (Math.abs(zu-von) >= 2 ? '<p style="font-size:14.5px; margin-bottom:12px"><b>Empfohlen dazu:</b> Molekularer Haarschutzkomplex ab '+eur(28)+'</p>' : '')
+      + '<button class="knopf" data-leistung="'+r.nr+'">Diese Leistung ansehen</button></div>'
+      + '<p class="zart" style="font-size:12.5px; margin:12px 0 0">Rechnerischer Richtwert. Was Ihr Haar verträgt, zeigt die Haardiagnose im Salon.</p>';
+  }
+  rechnen();
+};
+
 /* ---------------- FAQ-Assistent ---------------- */
 Basis.assistent = function(){
   var el = document.createElement("div");
@@ -487,6 +675,12 @@ Basis.karte = function(el){
 };
 
 /* ---------------- Start ---------------- */
+Basis.kopfHoehe = function(){
+  var vl  = document.querySelector(".vl");
+  var nav = document.querySelector(".nav");
+  var h = (vl ? vl.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
+  document.documentElement.style.setProperty("--kopf-h", h + "px");
+};
 Basis.start = function(name){
   /* In der Vorschaukachel der Uebersicht: nur die Seite selbst zeigen */
   var inKachel = false;
@@ -498,7 +692,15 @@ Basis.start = function(name){
     Basis.dauerleiste();
   }
   anwenden();
+  Basis.navMitlesen();
+  Basis.kopfHoehe();
+  window.addEventListener("resize", Basis.kopfHoehe);
+  setTimeout(Basis.kopfHoehe, 300);
   document.addEventListener("click", function(e){
+    var hc = e.target.closest("[data-haarcheck]");
+    if(hc){ e.preventDefault(); Basis.zeigeHaarCheck(); return; }
+    var fw = e.target.closest("[data-farbweg]");
+    if(fw){ e.preventDefault(); Basis.zeigeFarbweg(); return; }
     var r = e.target.closest("[data-recht]");
     if(r){ e.preventDefault(); Basis.recht(r.getAttribute("data-recht")); return; }
     var t = e.target.closest("[data-termin]");
