@@ -17,9 +17,11 @@
 | `/b-salon-os/` | Entwurf B — Kachelwand mit Preisrechner, Haar-Check, Farbweg-Rechner |
 | `/c-pur/` | Entwurf C — ruhige Landingpage, eine Spalte, größte Schrift |
 | `/0-bestand/` | Variante 0 — der zuletzt gebaute Entwurf zum Vergleich, bereinigt |
-| `/intern-c0045f67/` | **Nur für Andy.** Terminmappe zum Antippen, Preis- und Supportmodell, Funktions-Baukasten, Fragenkatalog, Auftragsprompt. Kennwort `rena2035`. |
+| `/intern-c0045f67/` | **Nur für Andy.** Terminmappe zum Antippen, Preis- und Supportmodell, Funktions-Baukasten, Fragenkatalog, Auftragsprompt. Eigenes Kennwort. |
 
-**Wichtig zum internen Bereich:** Die Übersichtsseite verlinkt ihn nirgends. Das Kennwort ist ein **Sichtschutz, kein Sicherheitsschloss** — die Dateien liegen in einem öffentlichen Repo und sind für jeden abrufbar, der die genaue Adresse kennt. Ausreichend, damit Rena beim Durchtippen nicht hineingerät; nicht ausreichend gegen gezieltes Suchen. Wer echten Schutz will: Repo auf privat stellen (braucht GitHub Pro für Pages) oder den internen Ordner vor dem Weitergeben des Links entfernen.
+**Kennwörter:** stehen **nicht** in diesem Repo, sondern lokal in `KENNWOERTER_LOKAL.md` neben diesem Ordner. In den Seiten selbst liegen nur Prüfsummen, nie das Kennwort im Klartext. Die Datei `assets/schloss.js`, die auch Renas Seiten laden, enthält **kein** Kennwort und **keine** Prüfsumme des internen Bereichs — wer den Kundenbereich öffnet, kommt damit nicht weiter.
+
+**Wichtig zum internen Bereich:** Die Übersichtsseite verlinkt ihn nirgends. Die Kennwortabfrage ist ein **Sichtschutz, kein Sicherheitsschloss** — die Dateien liegen in einem öffentlichen Repo und sind für jeden abrufbar, der die genaue Adresse kennt. Ausreichend, damit Rena beim Durchtippen nicht hineingerät; nicht ausreichend gegen gezieltes Suchen. Wer echten Schutz will: Repo auf privat stellen (braucht GitHub Pro für Pages) oder den internen Ordner vor dem Weitergeben des Links entfernen.
 
 **Lokal, nicht im Repo** (`.gitignore`): die Quelldokumente unter `docs/*.md` und `_archiv/`.
 

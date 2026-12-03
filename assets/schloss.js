@@ -1,26 +1,33 @@
 /* =========================================================
    SCHLOSS — Kennwortabfrage vor jeder Seite
-   Zwei Bereiche:
-     bereich="kunde"  -> die vier Entwuerfe, Kennwort fuer Rena
-     bereich="intern" -> Terminmappe und Unterlagen, nur fuer Andy
-   Einbindung im <head>:  <script data-schloss="kunde" src="../assets/schloss.js"></script>
-   Hinweis: Das ist ein Sichtschutz vor neugierigen Blicken,
-   kein Sicherheitsschloss gegen gezieltes Suchen.
+
+   In dieser Datei steht KEIN Kennwort. Jede Seite bringt nur
+   eine Pruefsumme ihres eigenen Kennworts mit:
+
+     <script data-schloss="kunde"
+             data-pruef="<sha256>" data-pruef2="<ersatz>"
+             src="../assets/schloss.js"></script>
+
+   Dadurch steht das interne Kennwort nirgends in einer Datei,
+   die Renas Seiten laden. Wer den Kundenbereich oeffnet, kommt
+   damit nicht an das interne Kennwort heran.
+
+   Grenze, ehrlich gesagt: Das ist ein Sichtschutz vor neugierigen
+   Blicken, kein Sicherheitsschloss. Die Seiten liegen in einem
+   oeffentlichen Verzeichnis. Wer die genaue Adresse kennt und sich
+   auskennt, kommt an die Inhalte. Alles, was wirklich geheim bleiben
+   muss, gehoert nicht hierher.
    ========================================================= */
 (function(){
 "use strict";
 
-/* ---- Hier stehen die Kennwoerter. Aendern: nur diese zwei Zeilen. ---- */
-var KENNWORT = {
-  kunde:  "rena2035",
-  intern: "werkbank2035"
-};
-/* --------------------------------------------------------------------- */
+var SALZ = "casa-rena-2035";
 
 var skript  = document.currentScript;
-var bereich = (skript && skript.getAttribute("data-schloss")) || "kunde";
-var wurzel  = skript && skript.src.indexOf("/assets/") > -1
-            ? skript.src.split("/assets/")[0] : ".";
+if(!skript) return;
+var bereich = skript.getAttribute("data-schloss") || "kunde";
+var pruef   = (skript.getAttribute("data-pruef")  || "").toLowerCase();
+var pruef2  = (skript.getAttribute("data-pruef2") || "").toLowerCase();
 
 /* In der Vorschaukachel der Uebersicht kein Schloss — die Uebersicht ist schon offen */
 try{ if(window.self !== window.top) return; }catch(e){ return; }
@@ -34,6 +41,30 @@ stil.id = "schlossStil";
 stil.textContent = "html{visibility:hidden!important}#schloss{visibility:visible!important}";
 document.documentElement.appendChild(stil);
 
+/* --- Pruefsummen --- */
+function hex(puffer){
+  return Array.prototype.map.call(new Uint8Array(puffer), function(b){
+    return ("0" + b.toString(16)).slice(-2);
+  }).join("");
+}
+function ersatzSumme(t){           /* FNV-1a, falls crypto.subtle fehlt (Doppelklick auf die Datei) */
+  var h = 0x811c9dc5;
+  for(var i=0;i<t.length;i++){
+    h ^= t.charCodeAt(i);
+    h = (h + ((h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24))) >>> 0;
+  }
+  return ("0000000" + h.toString(16)).slice(-8);
+}
+function pruefen(wort){
+  var klar = SALZ + ":" + wort;
+  if(window.crypto && window.crypto.subtle && window.isSecureContext){
+    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(klar))
+      .then(hex).then(function(s){ return s === pruef; })
+      .catch(function(){ return ersatzSumme(klar) === pruef2; });
+  }
+  return Promise.resolve(ersatzSumme(klar) === pruef2);
+}
+
 var TEXTE = {
   kunde: {
     ue: "Entwürfe für Rena Rados Friseure",
@@ -43,7 +74,7 @@ var TEXTE = {
   intern: {
     ue: "Interne Unterlagen",
     sub: "Preisstrategie und Gesprächsnotizen. Nicht für Rena.",
-    fuss: "Sichtschutz, kein Sicherheitsschloss. Wer die genaue Adresse kennt, kann die Dateien auch direkt abrufen."
+    fuss: "Sichtschutz, kein Sicherheitsschloss. Nichts hier darf wirklich geheim sein."
   }
 };
 
@@ -71,7 +102,8 @@ function bauen(){
     +   'color:#f4f1ea;font-size:17px;margin-bottom:12px;box-sizing:border-box">'
     + '<button type="submit" style="width:100%;padding:16px;border-radius:999px;border:0;background:#d9bb63;'
     +   'color:#121212;font-weight:700;font-size:16px;cursor:pointer;min-height:54px">Öffnen</button>'
-    + '<p id="schlossFehler" style="color:#e58073;font-size:14.5px;margin:13px 0 0;min-height:21px"></p>'
+    + '<p id="schlossFehler" style="color:#e58073;font-size:14.5px;margin:13px 0 0;min-height:21px" '
+    +   'role="status" aria-live="polite"></p>'
     + '<p style="color:#6d675c;font-size:12.5px;margin:24px 0 0;line-height:1.6">' + t.fuss + '</p>'
     + '</form>';
   document.body.appendChild(d);
@@ -81,16 +113,18 @@ function bauen(){
 
   d.querySelector("#schlossForm").addEventListener("submit", function(ev){
     ev.preventDefault();
-    var w = feld.value.trim().toLowerCase().replace(/\s+/g, "");
-    if(w === KENNWORT[bereich]){
-      try{ sessionStorage.setItem(SCHL, "1"); }catch(e){}
-      var s = document.getElementById("schlossStil"); if(s) s.remove();
-      d.remove();
-      window.dispatchEvent(new Event("resize"));
-    } else {
-      d.querySelector("#schlossFehler").textContent = "Stimmt nicht.";
-      feld.value = ""; feld.focus();
-    }
+    var wort = feld.value.trim().toLowerCase().replace(/\s+/g, "");
+    pruefen(wort).then(function(passt){
+      if(passt){
+        try{ sessionStorage.setItem(SCHL, "1"); }catch(e){}
+        var s = document.getElementById("schlossStil"); if(s) s.remove();
+        d.remove();
+        window.dispatchEvent(new Event("resize"));
+      } else {
+        d.querySelector("#schlossFehler").textContent = "Stimmt nicht.";
+        feld.value = ""; feld.focus();
+      }
+    });
   });
 }
 
