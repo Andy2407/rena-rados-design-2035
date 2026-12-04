@@ -32,7 +32,7 @@ var pruef2  = (skript.getAttribute("data-pruef2") || "").toLowerCase();
 /* In der Vorschaukachel der Uebersicht kein Schloss — die Uebersicht ist schon offen */
 try{ if(window.self !== window.top) return; }catch(e){ return; }
 
-var SCHL = "rena_schloss_" + bereich;
+var SCHL = "rena_schloss";   /* ein Kennwort, einmal eingeben, gilt ueberall */
 try{ if(sessionStorage.getItem(SCHL) === "1") return; }catch(e){}
 
 /* Seite verbergen, bis aufgeschlossen ist */
